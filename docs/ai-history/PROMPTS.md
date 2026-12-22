@@ -1,39 +1,87 @@
 # Prompt log: Claude Code (Claude Opus 5.5, VS Code extension)
 
-My prompts in order, copied as I typed them, with what the AI did in response and what I did with it.
-The complete transcript, including every command the AI ran and its output, is exported alongside this file.
+My prompts in order, with what the AI did in response and what I did with it.
+
+**How to read each entry:**
+- **As typed:** the prompt exactly as I sent it, typos included. This is what the AI acted on, and it matches the [full transcript](claude-code-transcript.md).
+- **Refined (RACE):** the same request rewritten afterwards in the RACE format, so the intent is easy to follow:
+  **R**ole (who the AI should act as), **A**ction (what to do), **C**ontext (the situation and constraints), **E**xpectation (what a good result looks like).
+  The refined versions were written after the session for readability. They add no new instructions.
+- **AI:** what it did. **Me:** what I did with it.
 
 ---
 
 ### 1. Understand the challenge
+**As typed:**
 > https://github.com/manpow/intern-build-challenge get this and explain what actually i need to do as well explain clealry as well okay what is the prohect about and evrything
+
+**Refined (RACE):**
+- **Role:** Act as a mentor who explains software projects to a first-time intern applicant.
+- **Action:** Read the repo at github.com/manpow/intern-build-challenge and explain, in plain words, what the project is and exactly what I have to deliver.
+- **Context:** I'm applying for an internship. This is a 24-hour build challenge, and I don't yet understand the brief, the tracks or how it's scored.
+- **Expectation:** A clear summary: the problem, the three tracks, the required deliverables, the scoring, and which track suits a first attempt.
 
 **AI:** Cloned the repo and read every file (brief, three tracks, templates, data). It explained the rules (24 h, deployed URL, real persistence, mobile, tests, AI log, decision log, video), the 100-point scoring, and each track in plain words, and recommended Track 1 for a first challenge.
 **Me:** Understood the requirements. Leaned toward Track 3 at first.
 
 ### 2. Set the stack and the requirements
+**As typed:**
 > okay can u do one things letsa so teack 3 use typesirpt backend python fast api and datbasse postgrsql and we will have design as wwell sequence diagram as well and reqadme.md dpccker as well and deploy in free site explain where i can do that no ahrdcode of any senstive and do a log as well whatever i search for the ai things as well do u udnerstand first explain u udnertsand it
+
+**Refined (RACE):**
+- **Role:** Act as a senior full-stack engineer planning a project before writing code.
+- **Action:** Confirm your understanding of my plan before building: Track 3, a TypeScript frontend, a Python FastAPI backend, PostgreSQL, Docker, a README, a design doc with sequence diagrams, deployment on free hosts, and a log of my AI use.
+- **Context:** Nothing sensitive may be hard-coded: secrets come only from environment variables.
+- **Expectation:** Restate the plan, list the free hosting options, and flag anything that looks wrong before starting.
 
 **AI:** Restated the plan before building: what Track 3 would do, the stack, the docs, no secrets in code, the free hosts (Neon / Render / Vercel). It flagged that "TypeScript backend" probably meant a TypeScript frontend and asked me to confirm.
 
 ### 3. Confirm hosting and location
+**As typed:**
 > use the same this intern buld chlalneger fodler and yes neon render ervel is good
+
+**Refined (RACE):**
+- **Role:** Same engineer.
+- **Action:** Start the build inside the existing intern-build-challenge folder.
+- **Context:** I agree with Neon (database), Render (backend) and Vercel (frontend) for hosting.
+- **Expectation:** Work in this folder only, and use those three hosts.
 
 **AI:** Started on Track 3: profiled the messy CSV (city spellings, ZIP+4 vs truncated ZIPs, two date formats it showed could be told apart from the data, unreliable `id` column, price/sqft outliers).
 **Me:** Interrupted it to rethink the track (next prompt).
 
 ### 4. Rethink the track for design and frontend
+**As typed:**
 > which is good for showing designa s well froentned which application si best first explainwhich tack is goodf
+
+**Refined (RACE):**
+- **Role:** Act as a product and frontend design advisor.
+- **Action:** Compare the three tracks and tell me which one best shows off design and frontend skills.
+- **Context:** I want reviewers to see strong UI work, and I have 24 hours.
+- **Expectation:** A short comparison of the tracks (visual impact, frontend depth, risk) and a recommendation.
 
 **AI:** Compared the three tracks on visual impact, frontend work, backend load, mobile fit, how easy each is to explain, and 24 h risk. It recommended Track 1 for a design/frontend showcase and proposed React + Vite + TypeScript + Tailwind.
 
 ### 5. Ask for a recommendation
+**As typed:**
 > which u suggest
+
+**Refined (RACE):**
+- **Role:** Same advisor.
+- **Action:** Pick one track and tell me why.
+- **Context:** You've compared them; I want a single recommendation.
+- **Expectation:** One track, the reasons, and an outline of the screens.
 
 **AI:** Track 1, with five reasons (most visual, natural on a phone, easiest to explain, simple testable math, lowest risk) and an outline of the screens.
 
 ### 6. Build it
+**As typed:**
 > yes go with track 1 start building wrtite unit tets integration test and everything that is needed and ai log as well as needed by the proejct as well for me please okay all docker as well check locally first and we will deploy later after tgat
+
+**Refined (RACE):**
+- **Role:** Act as a senior full-stack engineer building a production-quality demo.
+- **Action:** Build Track 1 end to end: backend, frontend, Docker, unit and integration tests, and the AI log and other required docs.
+- **Context:** Stack as agreed (React + TypeScript, FastAPI, PostgreSQL, Docker). Run and check everything locally first; deployment comes later.
+- **Expectation:** A working app on my machine, passing tests, and the documentation the challenge asks for.
 
 **AI, in order:**
 1. Ran draft flip/rental formulas over all 30 listings to calibrate the rating thresholds before writing the app.
@@ -45,25 +93,53 @@ The complete transcript, including every command the AI ran and its output, is e
 7. Wrote the README, design doc with sequence diagrams, deployment guide, decision log, this log and the AI log.
 
 ### 7. Hand off the remaining paperwork
+**As typed:**
 > can u do for me rgus a well
+
+**Refined (RACE):**
+- **Role:** Same engineer.
+- **Action:** Do the remaining paperwork for me as well.
+- **Context:** Some deliverables are still open (transcript export, TODOs in the logs).
+- **Expectation:** Ask which items I mean, then do them, leaving the parts I must write myself clearly marked.
 
 **AI:** Asked which remaining steps I meant: export transcript, create and push the GitHub repo, fill the TODOs, or guide the deploy. I picked **export transcript** and **fill the TODOs**.
 It wrote `scripts/export_transcript.py`, exported the session to `claude-code-transcript.md` with my email and home folder replaced by placeholders (checked by searching the output), recomputed P004 by hand for the AI log, and drafted "What I did without AI" for me to rewrite.
 **Me:** _TODO: rewrite the drafted sections in my own words; redo the P004 check with a calculator._
 
 ### 8–12. Understanding what was built
+**As typed:**
 > do i need prompt as well · run this and i want to see how it look · what we did actually in this app … · explain this clelay to me is it given or wr formualted this formula … · so what we did now explain clelary do we already build the applciation or not
+
+**Refined (RACE):**
+- **Role:** Act as a patient teacher.
+- **Action:** Explain what we built, show me the running app, and explain where each formula comes from.
+- **Context:** I need to understand the product well enough to present it in my video.
+- **Expectation:** A guided tour, each challenge requirement mapped to a feature, and the math explained with real numbers.
 
 **AI:** Explained which AI-history files are required, opened the running app with a guided tour, mapped every challenge requirement to the feature that meets it, and walked through the flip and rental math with real numbers. It clarified that the challenge gave the data and named measures, while the formulas are standard investor formulas and the assumption values are our editable choices.
 **Me:** Used this to understand the product well enough to explain it in the video.
 
 ### 13. A confusion I found while using it
+**As typed:**
 > can u check when i save either flip or hold where it is asve and how do we ned separately or what exzplain that as well as book mark
+
+**Refined (RACE):**
+- **Role:** Act as a QA engineer investigating a confusing behaviour.
+- **Action:** Check where a bookmark is stored when I save from the Flip view versus the Rental view, and whether they need to be separate.
+- **Context:** Saving looks identical in both views, and I can't tell which plan a saved house belongs to.
+- **Expectation:** What the database actually stores, why it's confusing, and a recommended fix.
 
 **AI:** Checked the actual database. There was one shortlist table with no plan stored, so saving from Flip or Rental was identical, and the Shortlist page's Flip/Rental switch did nothing visible. It recommended keeping one list but storing the plan per bookmark.
 
 ### 14. Fix it, and add pagination
+**As typed:**
 > yes it was mynconver when i sagve i dont see it is for rent or flip so that get me in confuson aas well and for data as well canj u include the oagination when loafing insread of single apply cursor pagination if possible compare ofset based vs cirsor page pagination and let me know which is best
+
+**Refined (RACE):**
+- **Role:** Same engineer.
+- **Action:** Store the plan (Flip or Rental) with each bookmark, and add pagination to the listings. Compare offset and cursor pagination first and recommend one.
+- **Context:** I couldn't tell what a saved house was saved for. Listings currently load in a single request.
+- **Expectation:** Bookmarks that show their plan, the better pagination method implemented, and tests for both.
 
 **AI:** Compared offset and cursor pagination and recommended cursor, because the ranking changes while Maya scrolls. Then it built:
 - bookmarks that store their plan ("Saved · Rental"), Shortlist filters by plan, a one-tap plan change, and the other plan's numbers greyed out
@@ -75,65 +151,142 @@ Two mistakes along the way (best-value highlight, a stale test image) were caugh
 **Me:** _TODO: one line on whether the new shortlist is clear to me now._
 
 ### 15–16. Why can I switch Flip/Rental on the Shortlist?
+**As typed:**
 > quick question why ia m able to change button flip and rental can u explain me in save page as well · isnot the flip oage show flip part and so when i saved …
+
+**Refined (RACE):**
+- **Role:** Act as a product designer explaining a design choice.
+- **Action:** Explain why the Shortlist lets me switch a saved house between Flip and Rental.
+- **Context:** I expected the Flip page to show only flips, and I'm not sure what the switch does.
+- **Expectation:** A short explanation of how the plan label works, and whether the design should change.
 
 **AI:** Explained that the same house can be analysed either way, so the plan is a label on the bookmark: saved for the view I was in, changeable later. I agreed with keeping one bookmark per house.
 
 ### 17. Cleaner shortlist and a travel-site style redesign
+**As typed:**
 > can u fo one thign only show the necessary fdo rflip and rent dont show the row that is not needed and make the design little better as well remvoe button like that can u do for me proper design of the applciaiton like expedia like that
+
+**Refined (RACE):**
+- **Role:** Act as a senior product designer, inspired by travel booking sites like Expedia.
+- **Action:** Show only the rows that matter for each plan on the Shortlist, and redesign the whole app to look cleaner and more polished.
+- **Context:** The Shortlist shows rows that don't apply to the chosen plan, and the button pairs feel cluttered.
+- **Expectation:** A cleaner Shortlist and a consistent, modern design that works on desktop and phone.
 
 **AI:** Replaced the shortlist's Flip|Rental button pairs and greyed rows with **Flips / Rentals tabs** that show only that plan's houses and rows, with "Move to rentals" / "Keep as a flip" links. Redesigned the app like a travel booking site: search banner with the Flip/Rental switch, filter sidebar (bottom sheet on phones), large result cards, and a sticky summary box on the deal page. The data has no photos, so each listing gets a drawn house picture generated from its type and id, labelled "Illustration". Checked with tests, a Docker rebuild, the smoke test, and desktop and phone screenshots (no sideways scrolling).
 **Me:** _TODO: one line on how the redesign feels to use._
 
 ### 18. What is an assumption? And make it responsive
+**As typed:**
 > can u explain what actually is asumption and make sure it is responsive as well can u do that for me as well
+
+**Refined (RACE):**
+- **Role:** Act as a teacher and a responsive-design reviewer.
+- **Action:** Explain what an "assumption" is in this app, and make every page responsive.
+- **Context:** I don't fully understand the Assumptions page, and I need a usable mobile layout.
+- **Expectation:** A plain explanation (also shown on the page), and every page checked at phone, tablet and desktop widths.
 
 **AI:** Explained that assumptions are the numbers a listing doesn't give (closing costs, months to sell, loan rate, vacancy) plus my "buy box" thresholds for a good deal. It added a "What is an assumption?" box with a worked example to the page. Then it checked every page at 320, 390, 768, 1024 and 1280 px wide. Nothing scrolled sideways, but at 320 px it found and fixed three things: the logo overlapping the menu, the Save bar wrapping onto two rows, and squeezed labels. It also added an "Unsaved changes" hint.
 **Me:** _TODO: one line in my own words on what an assumption is._
 
 ### 19. Cleaner Shortlist page
+**As typed:**
 > http://localhost:8080/shortlist redesign this page clealry more neet and clean for me
+
+**Refined (RACE):**
+- **Role:** Act as a UI designer.
+- **Action:** Redesign the Shortlist page (localhost:8080/shortlist) to be neat and clean.
+- **Context:** It works, but it looks busy.
+- **Expectation:** A tidier layout that's easy to compare at a glance, also on phones.
 
 **AI:** Redesigned the Shortlist: tabs next to the title, a "Best so far" line, house columns with the facts under the address and a small ✕ to remove, fewer rows with short hints ("Max offer · 70% rule"), and a small green "Best" pill instead of shaded cells. The screenshot review showed the side-by-side table was cramped on phones, so phones now get one card per house, with "Best" still compared across houses. It noticed one house had been saved by me during the check and left it alone when cleaning up its test bookmarks.
 **Me:** _TODO: one line on whether this is easier to read._
 
 ### 20. Cleaner deal page, and why the sliders go negative
+**As typed:**
 > redesign the deal detail page clean like this as well moreover the in the and in the sldier what is that r cost like that why it can go to nehative value as well check that as well … [pasted the "Your numbers" section] … remvoe home logo it create little ugly deisgn rightnow
+
+**Refined (RACE):**
+- **Role:** Act as a UI designer and a reviewer of the finance logic.
+- **Action:** Redesign the deal detail page to be cleaner, explain why the what-if sliders show negative values, and fix that if it's wrong. Also remove the house picture I pointed at.
+- **Context:** The sliders show percentages like −20% and I can't tell what they mean. The "Your numbers" section is hard to read.
+- **Expectation:** A cleaner page, sliders that show clearly what they change, and an explanation of the negative values.
 
 **AI:** Explained that the sliders are percentage changes from the listing's estimate, not costs: −20% on repairs means "20% cheaper than estimated". The dollar amount itself can't go below zero (lowest slider position is −30%, and the backend rejects anything below −90%). The panel showed only "−20%", which was confusing, so each slider now shows the dollar result, says "20% more than estimated" in red when it hurts or green when it helps, and marks where the listing's estimate sits on the track. It also removed the big house picture, put the key numbers in one strip, moved the Flip/Rental switch into the summary box (shown first on phones), and turned "Your numbers" into a Listing says | Your value table. The screenshot review caught two more problems, a label collision on the Repairs slider and a grid cut off on phones, and both were fixed.
 **Me:** _TODO: one line on whether the sliders make sense to me now._
 
 ### 21. Correction: wrong picture removed
+**As typed:**
 > why u remove house from yhe detail iw antt tfrom savemark not from detail
+
+**Refined (RACE):**
+- **Role:** Same designer.
+- **Action:** Put the house picture back on the deal page, and remove the pictures from the Shortlist instead.
+- **Context:** You removed the wrong picture: I meant the one on the saved houses, not the deal page.
+- **Expectation:** The deal page picture restored; no pictures on the Shortlist.
 
 **AI:** It had misread "remove home logo" and taken the picture off the deal page. It put the picture back on the deal page and removed the pictures from the Shortlist instead, moving "Remove" next to "Move to rentals" since the ✕ had been on the picture. Lesson: when a request is ambiguous, ask before acting. Here it had guessed and only flagged the guess afterwards.
 
 ### 22. Proper remove button with a confirmation
+**As typed:**
 > rightnow it has remove can u create a proper remove button or cross as well and when click some popup this willd elte do u want like that as wlel clealry
+
+**Refined (RACE):**
+- **Role:** Act as a UX designer focused on safe deletion.
+- **Action:** Replace the plain "remove" text with a proper ✕ button, and ask for confirmation before removing.
+- **Context:** Removing a saved house currently happens with one click and no warning.
+- **Expectation:** A clear ✕ button and a popup that says what will be deleted, with Cancel as the safe default.
 
 **AI:** Added a round ✕ in the top-right corner of each saved house and a confirmation popup: "Remove 754 Mesquite Dr from your shortlist?", what plan it was saved as, and a warning if a note will be deleted too. Cancel has focus first so pressing Enter by accident is safe; Escape or clicking outside cancels. The deal page's Remove link uses the same popup. Tested that Cancel and Escape delete nothing and only the red Remove deletes.
 **Me:** _TODO_
 
 ### 23. Same popup on the Deals page star
+**As typed:**
 > add the same remove popup on the deals page star
+
+**Refined (RACE):**
+- **Role:** Same UX designer.
+- **Action:** Use the same confirmation popup when I un-star a house on the Deals page.
+- **Context:** Un-starring there removes a saved house without asking.
+- **Expectation:** The same popup and behaviour as on the Shortlist, with a test.
 
 **AI:** A filled ★ on a Deals page card now opens the same "Remove … from your shortlist?" popup, including the note warning, which it reads from the shortlist the header has already loaded. Saving with an empty ☆ is still one tap. Added a test. While checking in the real app, its script saved a house I had removed (P007); it noticed from the API response, undid it, and then tested with a temporary bookmark it created and deleted itself.
 **Me:** _TODO_
 
 ### 24. Same popup on the deal page star
+**As typed:**
 > add the same remove popup when removing from the deal page star
+
+**Refined (RACE):**
+- **Role:** Same UX designer.
+- **Action:** Use the same confirmation popup when I remove a house with the star on the deal page.
+- **Context:** The deal page star doesn't ask before removing.
+- **Expectation:** Consistent behaviour across all three pages, with tests.
 
 **AI:** On the deal page the ★ in "★ Saved as a flip" was only text. It made it a real star button that opens the same "Remove … from your shortlist?" popup, with the note warning (the Remove link already used it). Saving is still one tap. Added the first tests for the deal page's summary box (3 tests). For the real-app check it used only a temporary bookmark it created and deleted, and read the server log to confirm that the shortlist being empty afterwards was my own doing, not its.
 **Me:** _TODO_
 
 ### 25. Popups everywhere they're needed, then a final check
+**As typed:**
 > add the same popup on the assumptions reset button add everywhrere where it is needed for me and moreover once u done let me know if evertyhing is done log and everyhting that is necessary as well ai log as well propelry as wel
+
+**Refined (RACE):**
+- **Role:** Act as a UX designer and release checker.
+- **Action:** Add the confirmation popup to the Assumptions "Reset" button and anywhere else something saved can be lost. Then check that everything works and that all the logs are up to date.
+- **Context:** I want consistent protection against losing saved work before I deploy.
+- **Expectation:** Popups where they're needed (and a reason where they aren't), all tests passing, and updated logs.
 
 **AI:** Listed every action that deletes or resets something and decided which need a popup: "Reset to defaults" (now shows exactly which settings change, e.g. "Interest rate 6.5% → 7%", and is greyed out when nothing differs) and "Use listing values" on the deal page (shows "Repairs $40,000 → $27,000"). The what-if Reset and Clear filters don't get one, because nothing saved is lost. Added 3 tests. Then it ran everything (lint, 115 backend tests on SQLite and on PostgreSQL, 48 frontend tests, build, smoke test) and updated the AI log (including its own mistakes: the wrong picture, and test scripts touching my real shortlist), the decision log (decision 8), the design doc (sequence diagrams and interface rules), the README and the transcript.
 **Me:** _TODO_
 
 ### 26. Database design, PDFs, and a coverage check before deploying
+**As typed:**
 > did u make the design of database as well make that as well and sequence diagram as well … how database is design wy this 1nf 2nf 3nf bcnf if needed as well properl design doc as well and script to create pdf … add pdf as well … look if we cover evertyhing or not before we deploy it
+
+**Refined (RACE):**
+- **Role:** Act as a database designer and technical writer.
+- **Action:** Write a proper database design document, including the ER diagram, sequence diagrams, and normalization from 1NF to BCNF, and explain in the README how to read it. Add a script that builds PDFs of the docs and commit the PDFs. Then check that we cover every requirement before deploying.
+- **Context:** Reviewers should be able to read everything without building anything themselves.
+- **Expectation:** DATABASE.md, updated design docs, a PDF build script, committed PDFs, and a requirements check.
 
 **AI:** Wrote [docs/DATABASE.md](../DATABASE.md) from the real database (`pg_dump --schema-only`), not from memory. It covers:
 - an ER diagram and how to read crow's-foot notation
@@ -147,11 +300,109 @@ Its first PDF run reported 9 broken diagrams. The diagrams were fine: its own sc
 **Me:** _TODO_
 
 ### 27. Shorten both logs to one page, then deploy
+**As typed:**
 > yes shorten both logs to one page and lets deploy it as well giuide how to deploy
+
+**Refined (RACE):**
+- **Role:** Act as an editor and a deployment guide.
+- **Action:** Shorten the AI log and the decision log to one page each, then guide me through deployment. Also tell me whether I need a CI/CD pipeline.
+- **Context:** The challenge asks for one-page logs, and I haven't deployed before.
+- **Expectation:** Two one-page logs (full versions kept), a CI/CD answer, and step-by-step deploy instructions.
 
 **AI:** Moved the full logs to `docs/appendix/` (unchanged, links fixed) and rewrote `AI_LOG.md` and `DECISION_LOG.md` to about 450–500 words each, keeping every section the challenge template asks for and leaving my DRAFT/TODO parts for me. It added a compact one-page style to the PDF builder and checked with `pdfinfo` that each log PDF is exactly 1 page. It fixed one link that pointed at a decision only in the full log. On "do I need CI/CD": it said no; Render and Vercel already redeploy on every push, and a small GitHub Actions test run is an optional extra. It did not create a repo or push without asking.
 **Me:** _TODO_
 
+### 28. Create the repo, push, add CI
+**As typed:**
+> yes create the repo and push, add ci too
+
+**Refined (RACE):**
+- **Role:** Act as a DevOps engineer.
+- **Action:** Create a GitHub repo under my account, push the project, and add a CI workflow.
+- **Context:** I approve creating the repo and pushing. Nothing sensitive may be committed.
+- **Expectation:** A public repo, a passing CI run, and a check that no secrets were pushed.
+
+**AI:** Scanned every file to be committed (and the text of every PDF) for passwords, tokens, email and home paths before pushing. Set a repo-only git identity with GitHub's no-reply email. Created a public repo (the challenge asks for public or shared), kept the challenge repo as `upstream`, and added a GitHub Actions workflow: ruff and pytest on a real Postgres service, then the frontend typecheck, tests and build. The first run passed.
+**Me:** _TODO_
+
+### 29. Neon setup
+**As typed:**
+> Set up Neon for this app … / Set me up for Neon … wait for my confirmation before running the command
+
+**Refined (RACE):**
+- **Role:** Act as a careful DevOps engineer.
+- **Action:** Set up Neon for this app following Neon's agent setup guide. Show me each command and explain what it changes before running it.
+- **Context:** My Neon project and organization IDs are given. I want to approve every step, especially anything involving API keys.
+- **Expectation:** Neon tools installed with my approval at each step, and the app working against my Neon database.
+
+**AI:** Installed the Neon CLI, checked the sign-in, and showed each command with what it changes before running it. Installed Neon's Claude Code plugin (user level, no API key minted). When I pasted my connection string into chat, it used it once to check the app against Neon (tables created, 30 listings loaded), didn't write it to any file, told me to reset the password, and added rules to the transcript export that remove database passwords and Neon hosts.
+**Me:** _TODO_
+
+### 30. Render and Vercel errors
+**As typed:**
+> error: failed to solve: failed to read dockerfile … / {"detail":"Not Found"} / (both live URLs)
+
+**Refined (RACE):**
+- **Role:** Act as a deployment troubleshooter.
+- **Action:** Help me fix the errors I see on Render and check the live URLs.
+- **Context:** Render says it can't find the Dockerfile, and the API's root address shows "Not Found".
+- **Expectation:** The cause of each error, the fix, and a live check of the deployed API and site.
+
+**AI:** Checked that the Dockerfile was in the pushed repo, so the cause had to be Render's Root Directory setting. Explained that "Not Found" at `/` is normal for an API. Ran the smoke test against the live API (all passed) and then a `curl` with an `Origin` header, which showed CORS blocked the site because `CORS_ORIGINS` ended in `/`. After I fixed the setting, it made the API strip trailing slashes (with a test) so this can't happen again.
+**Me:** _TODO_
+
+### 31. No Claude in the commits
+**As typed:**
+> when adding remvoe claudefrom github for me please when commitng
+
+**Refined (RACE):**
+- **Role:** Same engineer.
+- **Action:** Remove Claude as a co-author from the commits on GitHub, and leave it off future commits.
+- **Context:** I want the repo history under my name. AI use is still disclosed in the AI log.
+- **Expectation:** Clean commit history, with the code unchanged.
+
+**AI:** Rewrote the two pushed commits without the co-author line (same files, checked with `git diff`), kept a backup branch, and force-pushed. AI use is still disclosed in this folder and the AI log.
+**Me:** _TODO_
+
+### 32. Live URLs, checklist, final check
+**As typed:**
+> yes fixed cors add th elove url and evething prolerly as well for me readme.md allc hecbox as well and clealrey everything is ready or not explain to me
+
+**Refined (RACE):**
+- **Role:** Act as a release manager.
+- **Action:** Add the live URLs and a checklist of every requirement to the README, update everything else that's needed, and tell me clearly whether the submission is ready.
+- **Context:** CORS is fixed, and the app is deployed on Vercel, Render and Neon.
+- **Expectation:** A README where reviewers can see each requirement at a glance, and an honest ready / not-ready summary.
+
+**AI:** Added the live URLs and a submission checklist to the README, filled in the deployment entry of the decision log, added the real errors to the deploy guide, rebuilt the PDFs, and checked persistence across a real redeploy before ticking that box.
+**Me:** _TODO_
+
+### 33. Refine the prompts with RACE, clearer README
+**As typed:**
+> for the claude-code-trrancitpt can u make the romtp leittle beter for me refine so it isc lear what insturviton i ask use race framweork and moreover make the readme.md easily yo see evetything accroding to insitrucion hwat they ask as well ormpt refine as well proelry to me
+
+**Refined (RACE):**
+- **Role:** Act as an editor.
+- **Action:** Refine my prompts with the RACE framework so it's clear what I asked, and make the README show every requirement clearly.
+- **Context:** My original prompts are short and have typos. Reviewers read the AI history.
+- **Expectation:** Each prompt with a clear RACE version, the originals kept unchanged, and a README organised by the challenge's requirements.
+
+**AI:** Kept the transcript exactly as typed, because changing it would misrepresent what happened. It added a RACE version under each prompt in this file and a link from the top of the transcript, and reorganised the README around the challenge's own requirement list.
+**Me:** _TODO_
+
+### 34. A clean transcript, and every requirement checked and linked
+**As typed:**
+> make my claude code tranctipr alos good and clean and make szure that all the thinsg is done rpolery as well and make sure the eveyrthting ask is prolery checkbox and has a link so reviewr can see easily
+
+**Refined (RACE):**
+- **Role:** Act as an editor and a release checker.
+- **Action:** Make the Claude Code transcript clean and easy to read, finish anything still open, and make sure every requirement has a ticked checkbox and a link in the README.
+- **Context:** Reviewers will open the transcript and the README first. The transcript is long and mixes my prompts with automatic messages.
+- **Expectation:** A readable transcript that still contains everything, and a README checklist where each item links to its evidence.
+
+**AI:** Rewrote the export script, not the transcript by hand, so the transcript stays a faithful export. It now starts with a clickable list of my 43 prompts. Tool calls are folded into expandable blocks with their output. Messages I sent while it was working are included and labelled. Automatic summaries, helper-agent reports and "command finished" notices are folded and marked as not typed by me. It found a password fragment and a partial Neon host that its own earlier checks had leaked into the transcript, removed both, and re-scanned to zero. It also checked every claim in the new README tables against the code and fixed three that were wrong (filter names, rating names, the rental ranking metric).
+**Me:** _TODO_
+
 ---
 
-_Add later prompts (deploying, fixes) here as you go._
+_Add later prompts here as you go._

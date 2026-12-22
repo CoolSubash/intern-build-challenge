@@ -4,12 +4,61 @@
 
 Helps a real estate investor turn 40 weekly listings into the 3 worth a closer look, with every number explained.
 
-**Live URL:** _TODO: add after deploying (Vercel)_
-**API:** _TODO: add after deploying (Render)_ · `/docs` for interactive API docs
+**Live app:** https://intern-build-challenge.vercel.app (no login)
+**API:** https://intern-build-challenge.onrender.com · [health](https://intern-build-challenge.onrender.com/api/health) · [interactive docs](https://intern-build-challenge.onrender.com/docs)
 **Track:** 1. Investor Marketplace
 **Video walkthrough:** _TODO_
 
+> The API runs on Render's free plan and sleeps after ~15 idle minutes. If the first load says the server is waking up, wait 30–60 seconds.
+
 ![Stack](https://img.shields.io/badge/stack-React%20%2B%20TypeScript%20%7C%20FastAPI%20%7C%20PostgreSQL-0f172a)
+
+## For reviewers: everything the challenge asks for
+
+| Item | Where |
+| --- | --- |
+| Track | **1. Investor Marketplace** ([brief](tracks/01-investor-marketplace.md)) |
+| Live app | https://intern-build-challenge.vercel.app (no login, works on a phone) |
+| API | https://intern-build-challenge.onrender.com ([health](https://intern-build-challenge.onrender.com/api/health), [interactive docs](https://intern-build-challenge.onrender.com/docs)) |
+| Repo | https://github.com/CoolSubash/intern-build-challenge |
+| Video (3–5 min) | _TODO: add link_ |
+| AI interaction history | [docs/ai-history/](docs/ai-history/): [prompt log with RACE-refined prompts](docs/ai-history/PROMPTS.md) and the [full transcript](docs/ai-history/claude-code-transcript.md) |
+| AI log (one page) | [AI_LOG.md](AI_LOG.md) |
+| Decision log (one page) | [DECISION_LOG.md](DECISION_LOG.md) |
+| Everything as PDF | [docs/pdf/DealDesk-Documentation.pdf](docs/pdf/DealDesk-Documentation.pdf) (one file), or each document in [docs/pdf/](docs/pdf/) |
+
+### The floor (every track)
+
+- [x] **A deployed URL that works when clicked, no login wall.** Frontend on Vercel, API on Render, database on Neon.
+- [x] **One core user flow, end to end.** Ranked deals → the Top 3 and why → open a deal, try the what-if sliders → save it as a Flip or Rental → compare on the Shortlist. See [What I built](#what-i-built).
+- [x] **Real persistence.** Bookmarks, notes, plans, assumptions and corrections are stored in PostgreSQL (Neon). They survive a page refresh and a redeploy, which was checked on the live site.
+- [x] **A usable mobile layout.** Checked at 320, 390, 768, 1024 and 1280 px with no sideways scrolling. Filters become a bottom sheet and the Shortlist becomes cards on phones.
+- [x] **Tests for the core logic.** 165 tests: the flip and rental math against hand calculations, ranking rules, data-quality rules, the API and the UI. [CI](.github/workflows/ci.yml) runs them on every push. See [Tests](#tests).
+- [x] **A public repo with a README a stranger can follow.** This file. [Running locally](#running-locally) is one Docker command.
+- [x] **AI interaction history and a one-page AI log.** See the table above.
+- [x] **A one-page decision log.** See the table above.
+- [ ] **A 3–5 minute video walkthrough.** _TODO_
+
+### Track 1 floor
+
+- [x] **Maya can see the listings and narrow them down fast.** A Top 3 per plan, then every listing ranked, with search and filters for city, max price, min beds and hiding Pending listings.
+- [x] **Maya can open one listing and tell in under a minute whether it's a good deal, and why.** A verdict at the top with its reasons, then the formulas with her numbers filled in.
+- [x] **Maya can save or shortlist properties, and the shortlist persists.** Stored in PostgreSQL, with the plan it was saved for and an optional note.
+- [x] **The return calculations are tested.** [backend/tests/unit/](backend/tests/unit/), checked against hand-worked examples.
+
+### The concepts and open questions in the brief
+
+| The brief asks | Answer | Details |
+| --- | --- | --- |
+| What makes a good flip versus a good rental? | Separate rules, rankings and Top 3 for each plan; a house can be a good flip and a bad rental. | [Key decisions](#key-decisions), [DESIGN.md](docs/DESIGN.md) |
+| At least two return measures, with visible assumptions | Flip: profit, ROI, 70% rule, max offer. Rental: cap rate, cash-on-cash, monthly cash flow, 1% rule. Every assumption is editable on the Assumptions page. | [DESIGN.md](docs/DESIGN.md), the app's deal page |
+| Why a single unexplained score isn't trustworthy | No 0–100 score. Ratings come from rules you can read, and every card lists its reasons. | [DECISION_LOG.md](DECISION_LOG.md) |
+| How are deals ranked, and how is that explained? | Rating first (Great deal, Worth a look, Pass, Check data), then one stated number (net profit for flips, cash-on-cash return for rentals). The rule is shown on the page. | [DESIGN.md](docs/DESIGN.md) |
+| What does Maya compare side by side? | The Shortlist: Flips and Rentals tabs, only the rows that matter for that plan, the best value marked. | the app's Shortlist |
+| What if the data is wrong or incomplete? | Broken or Pending listings stay visible with a flag but never make the Top 3. Maya can correct any estimate. | [DECISION_LOG.md](DECISION_LOG.md) |
+| What would make her trust it? | Every number traces to a formula and an assumption, plus "what if repairs cost 20% more?" sliders and a sensitivity grid. | the app's deal page |
+
+**Optional ideas from the brief:** side-by-side comparison ✅, sensitivity view ✅, editing listing values (as per-listing corrections) ✅. Not built: saved-search alerts, an admin screen, AI summaries. [Known limitations](#known-limitations) says why.
 
 ## The problem
 
@@ -115,7 +164,7 @@ Reset the sample data: `docker compose exec backend python -m app.seed --reset`
 
 ## Tests
 
-**163 tests: 115 backend (unit + integration, also run on real PostgreSQL) and 48 frontend.**
+**165 tests: 117 backend (unit + integration, also run on real PostgreSQL) and 48 frontend.**
 
 **CI:** [GitHub Actions](.github/workflows/ci.yml) runs all of them on every push and pull request: ruff and pytest against a real PostgreSQL service, then the frontend typecheck, tests and production build. Deploys aren't done by CI: Render and Vercel redeploy by themselves when `main` changes.
 
@@ -131,7 +180,7 @@ cd frontend && npm test
 
 # End-to-end smoke test against a running stack or a deployed API
 ./scripts/smoke_test.sh                                   # local docker stack
-./scripts/smoke_test.sh https://<your-api>.onrender.com   # deployed
+./scripts/smoke_test.sh https://intern-build-challenge.onrender.com   # deployed
 ```
 
 What they cover:
@@ -193,7 +242,9 @@ This installs the tool's packages ([`tools/pdf/`](tools/pdf/): marked, mermaid, 
 
 ## Deploying
 
-Step-by-step for Neon + Render + Vercel: [docs/DEPLOYMENT.md](docs/DEPLOYMENT.md).
+Live now: frontend on **Vercel**, API on **Render** (Docker), database on **Neon** (PostgreSQL), all free plans. Render and Vercel redeploy by themselves when `main` changes, and [CI](.github/workflows/ci.yml) runs every test on each push.
+
+Step-by-step for Neon + Render + Vercel, with the mistakes to avoid: [docs/DEPLOYMENT.md](docs/DEPLOYMENT.md).
 
 ## Known limitations
 

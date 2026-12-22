@@ -24,7 +24,7 @@ One page. Every example in full: [docs/appendix/AI_LOG_FULL.md](docs/appendix/AI
 
 - **Tests use numbers worked out by hand,** not copied from the code: $100k price, $200k ARV, $20k repairs → $130,000 invested, $54,000 profit. Break-even buffers are plugged back in and must give exactly $0.
 - **Two real listings recomputed by hand:** P021 → $97,380 profit; P004 → $56,420 profit, 31.0% ROI. Both match. _(DRAFT: redo P004 with a calculator.)_
-- **115 backend tests** on SQLite *and* PostgreSQL, **48 frontend tests**, a smoke test, and screenshots at 320–1280 px.
+- **117 backend tests** on SQLite *and* PostgreSQL, **48 frontend tests**, a smoke test, and screenshots at 320–1280 px.
 
 ## What I did without AI
 

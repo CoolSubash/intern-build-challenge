@@ -1,6 +1,7 @@
 """FastAPI entry point. Run with:  uvicorn --factory app.main:create_app"""
 
 import logging
+import os
 from collections.abc import AsyncIterator
 from contextlib import asynccontextmanager
 
@@ -51,6 +52,7 @@ def create_app(settings: Settings | None = None) -> FastAPI:
     def health() -> dict:
         with Session(engine) as session:
             session.execute(text("SELECT 1"))
-        return {"status": "ok", "database": "ok"}
+        # Render sets RENDER_GIT_COMMIT, so this shows which commit is live (handy after a redeploy).
+        return {"status": "ok", "database": "ok", "version": os.environ.get("RENDER_GIT_COMMIT", "local")[:7]}
 
     return app

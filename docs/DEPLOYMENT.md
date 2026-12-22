@@ -1,5 +1,7 @@
 # Deploying DealDesk for free
 
+**Live:** app https://intern-build-challenge.vercel.app · API https://intern-build-challenge.onrender.com
+
 | Part | Host | Free tier notes |
 | --- | --- | --- |
 | PostgreSQL | **Neon** (neon.tech) | Free plan, no expiry. Small storage cap, far more than 30 listings need. Compute sleeps when idle and wakes in about a second. |
@@ -43,7 +45,7 @@ Option A, Blueprint (uses `render.yaml` in this repo):
 
 Option B, manual: **New → Web Service** → your repo → Language **Docker**, Root Directory `backend`, Instance type **Free**, Health check path `/api/health`, and add the same environment variables.
 
-Check it: open `https://<your-service>.onrender.com/api/health`. You should get `{"status":"ok","database":"ok"}`.
+Check it: open `https://<your-service>.onrender.com/api/health`. You should get `{"status":"ok","database":"ok","version":"<commit>"}`, where `version` is the commit Render is running.
 Also try `https://<your-service>.onrender.com/docs` for the interactive API docs.
 
 ## 3. Vercel: deploy the frontend
@@ -76,7 +78,9 @@ Redeploy the backend (Render → Manual Deploy) and check again: the data lives 
 | Symptom | Likely cause | Fix |
 | --- | --- | --- |
 | Page loads, then "Can't reach the server" | `VITE_API_URL` wrong or missing | Fix it in Vercel and **redeploy** |
-| Browser console: "blocked by CORS policy" | `CORS_ORIGINS` doesn't exactly match the Vercel URL | No trailing slash, include `https://` |
+| Browser console: "blocked by CORS policy" | `CORS_ORIGINS` doesn't exactly match the Vercel URL | Include `https://`. A trailing `/` is ignored by the API now, but older builds needed the exact origin. Check with `curl -s -D - -o /dev/null -H "Origin: https://<your-app>.vercel.app" https://<your-service>.onrender.com/api/health` and look for `access-control-allow-origin` |
+| Render build: `failed to read dockerfile: open Dockerfile: no such file or directory` | Root Directory not set, so Render looks for the Dockerfile at the repo root | Settings → Build & Deploy: Root Directory `backend`, Dockerfile Path `./Dockerfile` |
+| `{"detail":"Not Found"}` at the Render URL | Nothing is served at `/`; it's an API | Open `/api/health` or `/docs` instead. This is not an error |
 | First load takes ~1 minute | Render free instance was asleep | Expected on the free tier |
 | Render logs: `password authentication failed` | Neon string copied incompletely | Re-copy it from Neon → Connect |
 | Render logs: `Field required ... DATABASE_URL` | Env var not set | Add it in Render → Environment |

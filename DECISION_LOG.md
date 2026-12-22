@@ -29,7 +29,7 @@ Login (the brief wants no login wall), an admin screen and CSV import (overrides
 ## What broke
 
 - **Docker couldn't mount a file on macOS,** so I baked it into a small image. **A card hid a data warning:** a test caught it, and warnings are now separate. **A new column would have crashed my database:** a tested startup upgrade kept my 5 bookmarks.
-- **Deployment:** _TODO: what failed, how you found it, how you fixed it._
+- **Deployment:** Render's first build failed ("open Dockerfile: no such file") because Root Directory wasn't `backend`; fixed in the settings. Then the live site couldn't reach the API: `CORS_ORIGINS` had a trailing `/`, and browsers send the origin without one. A `curl` with an `Origin` header found it; I fixed the setting and made the API strip trailing slashes (with a test).
 
 ## Hosting and cost
 

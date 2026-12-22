@@ -45,3 +45,10 @@ def test_cors_origins_are_split(monkeypatch):
     monkeypatch.setenv("DATABASE_URL", "sqlite://")
     monkeypatch.setenv("CORS_ORIGINS", "http://a.com, https://b.app ,")
     assert Settings(_env_file=None).cors_origin_list == ["http://a.com", "https://b.app"]
+
+
+def test_cors_origins_ignore_trailing_slash(monkeypatch):
+    """Pasting the site URL with a trailing slash must still let the browser's origin through."""
+    monkeypatch.setenv("DATABASE_URL", "sqlite://")
+    monkeypatch.setenv("CORS_ORIGINS", "https://myapp.vercel.app/, http://localhost:5173")
+    assert Settings(_env_file=None).cors_origin_list == ["https://myapp.vercel.app", "http://localhost:5173"]

@@ -10,7 +10,12 @@ ALL = {"limit": 50}  # one page holds all 30 seed listings
 
 
 def test_health(client):
-    assert client.get("/api/health").json() == {"status": "ok", "database": "ok"}
+    assert client.get("/api/health").json() == {"status": "ok", "database": "ok", "version": "local"}
+
+
+def test_health_reports_the_deployed_commit(client, monkeypatch):
+    monkeypatch.setenv("RENDER_GIT_COMMIT", "e0a3e04f1c2b")
+    assert client.get("/api/health").json()["version"] == "e0a3e04"
 
 
 class TestDealList:

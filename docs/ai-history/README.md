@@ -4,14 +4,17 @@ The challenge asks for the full history from every AI tool used.
 
 | File | What it is |
 | --- | --- |
-| [PROMPTS.md](PROMPTS.md) | Every prompt in order, with what the AI did and what I did with it |
-| `claude-code-transcript.md` | Full export of the Claude Code session (all prompts, replies, commands and outputs) |
+| [PROMPTS.md](PROMPTS.md) | **Start here.** Every prompt in order: exactly as typed, a refined RACE version (Role, Action, Context, Expectation), what the AI did, and what I did with it |
+| [claude-code-transcript.md](claude-code-transcript.md) | Full export of the Claude Code session: a clickable list of my prompts, then every prompt, reply, command and output. Tool calls are folded; click to expand |
+
+All AI work was done in one tool, Claude Code, in one session.
 
 ## How the transcript was exported
 
 `claude-code-transcript.md` was generated from the Claude Code session file with
 [`scripts/export_transcript.py`](../../scripts/export_transcript.py), which keeps every prompt, reply, tool call and output,
-and replaces personal details (email, home folder, any tokens) with placeholders.
+and replaces personal details (email, home folder, name, tokens, database passwords and hosts) with placeholders.
+It only changes the layout (folding tool calls, labelling automatic messages); it never rewrites what was said.
 
 **Re-export at the end of the 24 hours** so it includes the deploy work too:
 
