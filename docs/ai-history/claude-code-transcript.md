@@ -6,12 +6,12 @@ The full session that built DealDesk, exported from Claude Code (model: Claude O
 
 - **My prompts** are shown with their grammar and wording corrected after the session. Their original meaning and chronological order are preserved, and no new requirements have been added.
 - **Claude's replies** are shown in full.
-- **Tool calls** (576 in total: commands, file edits, reads) are folded. Click one to see the exact command and its output (long outputs cut to 40 lines). Files the AI wrote are in their final form in the repo.
+- **Tool calls** (582 in total: commands, file edits, reads) are folded. Click one to see the exact command and its output (long outputs cut to 40 lines). Files the AI wrote are in their final form in the repo.
 - When the conversation got too long, Claude Code summarised it automatically before continuing. Those summaries are folded and labelled; I didn't write them.
 - Reports from helper agents and 'background command finished' notices are folded and labelled; I didn't type them.
 - Not included: the AI's internal reasoning and automatic system notices. Personal details (email, home folder, name, GitHub username, database passwords and hosts) are replaced with placeholders.
 
-## My prompts (64)
+## My prompts (68)
 
 1. [Please read https://github.com/manpow/intern-build-challenge and explain clearly what I actually need to do. W…](#prompt-1)
 2. [Let's do Track 3. Use TypeScript, a Python FastAPI backend and PostgreSQL. Include a design doc with sequence …](#prompt-2)
@@ -77,6 +77,10 @@ The full session that built DealDesk, exported from Claude Code (model: Claude O
 62. [Done reading.](#prompt-62)
 63. [You didn't combine them: the walkthrough video has no sound.](#prompt-63)
 64. [Here's the video: https://youtu.be/NVTeWEK0tf0. Don't add the video folder to the repo, and put every unnecess…](#prompt-64)
+65. [Did you push this to GitHub?](#prompt-65)
+66. [Did you also add how long it took?](#prompt-66)
+67. [Check one last time that everything is ready for submission.](#prompt-67)
+68. [Remove the "Me: TODO" lines and push.](#prompt-68)
 
 
 ---
@@ -22920,6 +22924,310 @@ print(r); assert not any(r.values())" && git add -A && git status --short && git
 - .gitignore: video folder, media files, logs and coverage output
 - Transcript: latest prompts with corrected grammar; export now also removes
   phone numbers" && git push -q origin main && git log --oneline -1
+```
+
+Output:
+
+```
+{'pw': 0, 'email': 0, 'home': 0, 'host': 0, 'phone': 0}
+M  .gitignore
+M  README.md
+M  SUBMISSION.md
+M  docs/ai-history/claude-code-transcript.md
+M  docs/ai-history/prompt-cleanups.json
+M  docs/pdf/DealDesk-AI-Log.pdf
+M  docs/pdf/DealDesk-Appendix-AI-Log-Full.pdf
+M  docs/pdf/DealDesk-Appendix-Decision-Log-Full.pdf
+M  docs/pdf/DealDesk-Database.pdf
+M  docs/pdf/DealDesk-Decision-Log.pdf
+M  docs/pdf/DealDesk-Design.pdf
+M  docs/pdf/DealDesk-Documentation.pdf
+M  docs/pdf/DealDesk-README.pdf
+M  scripts/export_transcript.py
+e5a7e73 Add video walkthrough link; ignore video and recording files
+```
+
+</details>
+
+<details><summary>🔧 Bash: Confirm CI, video link and live API</summary>
+
+```bash
+R=[redacted]/intern-build-challenge; sleep 10; RID=$(gh run list -R $R --limit 1 --json databaseId --jq '.[0].databaseId'); gh run watch -R $R $RID --exit-status --interval 15 >/dev/null 2>&1; gh run list -R $R --limit 1 --json conclusion,headSha --jq '.[0]|"\(.conclusion) \(.headSha[0:7])"'; curl -s -o /dev/null -w "youtube %{http_code}\n" -L https://youtu.be/NVTeWEK0tf0; curl -s https://intern-build-challenge.onrender.com/api/health; echo; git status --short | wc -l
+```
+
+Output:
+
+```
+success e5a7e73
+youtube 200
+{"status":"ok","database":"ok","version":"68e5969"}
+       0
+```
+
+</details>
+
+**Claude:**
+
+I added the video link, kept the video folder and other unneeded files out of git, and pushed everything to GitHub. Everything the challenge asks for is now ticked, and the submission is ready.
+
+**Video link** https://youtu.be/NVTeWEK0tf0 is now in:
+- the README header, the reviewer table, and the checklist (ticked)
+- SUBMISSION.md, both the table row and the checkbox (ticked)
+
+No TODOs or unticked boxes are left in the README, SUBMISSION.md, AI log or decision log. The link opens on YouTube.
+
+**Keeping files out of git**
+- Your `video` folder was never in the repo; it sits next to it, in `Desktop/build/video`.
+- `.gitignore` now also blocks a `video/` folder, video and audio files (`.mp4`, `.mov`, `.webm`, `.wav`, `.m4a`), logs and test-coverage output, in case any get copied in.
+- Nothing unnecessary is committed: the virtual environment, `node_modules`, build output, caches and `.env` were all already ignored.
+
+**Also updated**
+- The end time in SUBMISSION.md is now **Dec 22, 11:39 AM EST**. That's within your 24 hours, which started Dec 21 at 6:06 PM.
+- The transcript now includes your latest prompts, with grammar corrected like the rest.
+- While checking the transcript, I found the start of your **phone number** in one of my own search commands. It's removed, and the export now strips phone numbers automatically. No password, Neon host, email, home folder or phone number is left in the transcript.
+- The PDFs are rebuilt, the tests on GitHub passed, and the live API is healthy.
+
+**To submit, copy from [SUBMISSION.md](intern-build-challenge/SUBMISSION.md):**
+
+| Field | Value |
+| --- | --- |
+| Name | [redacted] [redacted] |
+| Email | [email removed] |
+| LinkedIn | https://www.linkedin.com/in/[redacted]-[redacted], and attach your resume PDF |
+| Track | 1. Investor Marketplace |
+| Deployed URL | https://intern-build-challenge.vercel.app |
+| Repo | https://github.com/[redacted]/intern-build-challenge |
+| Video | https://youtu.be/NVTeWEK0tf0 |
+| AI history | https://github.com/[redacted]/intern-build-challenge/tree/main/docs/ai-history |
+| 24 hours | Dec 21, 6:06 PM to Dec 22, 11:39 AM EST, about 2–3 hours worked |
+
+Before submitting, open the live app once so the free server is awake when reviewers click it. If you haven't reset the Neon password yet, do that first too.
+
+---
+
+<a id="prompt-65"></a>
+
+## Prompt 65
+
+> Did you push this to GitHub?
+
+<details><summary>🔧 Bash: Confirm SUBMISSION.md on GitHub matches the local file</summary>
+
+```bash
+git fetch -q origin && git status -sb | head -1; git diff origin/main -- SUBMISSION.md | wc -l; gh api repos/[redacted]/intern-build-challenge/contents/SUBMISSION.md --jq .content | base64 -d | grep -n -E "Video walkthrough|End:" | cut -c1-120
+```
+
+Output:
+
+```
+## main...origin/main
+       0
+14:| Video walkthrough (3–5 min) | https://youtu.be/NVTeWEK0tf0 (3:16) |
+18:| Start and end of the 24 hours | Start: Dec 21, 2026, 6:06 PM EST · End: Dec 22, 2026, 11:39 AM EST (US Eastern Time
+30:- [x] Video walkthrough URL, 3 to 5 minutes
+```
+
+</details>
+
+**Claude:**
+
+Yes, SUBMISSION.md is pushed. I just checked the copy on GitHub: it's identical to the file on your Mac, and it includes the video link, the ticked video box and the 11:39 AM end time.
+
+You can see it here: https://github.com/[redacted]/intern-build-challenge/blob/main/SUBMISSION.md
+
+Your local folder has no unpushed changes, so everything else is on GitHub too.
+
+---
+
+<a id="prompt-66"></a>
+
+## Prompt 66
+
+> Did you also add how long it took?
+
+**Claude:**
+
+Yes. "Hours actually worked" is in SUBMISSION.md, line 19: **"About 2–3 hours"**, the number you gave me. It's pushed to GitHub, and its checkbox is ticked.
+
+The line above it has the 24-hour window: Dec 21, 6:06 PM EST to Dec 22, 11:39 AM EST.
+
+If you want a different number, tell me and I'll update it and push.
+
+---
+
+<a id="prompt-67"></a>
+
+## Prompt 67
+
+> Check one last time that everything is ready for submission.
+
+<details><summary>🔧 Bash: Final check of live site, repo, CI and docs</summary>
+
+```bash
+API=https://intern-build-challenge.onrender.com; WEB=https://intern-build-challenge.vercel.app
+echo "== live"; curl -s --max-time 90 $API/api/health; echo; ./scripts/smoke_test.sh $API 2>&1 | tail -1
+printf "CORS: "; curl -s -D - -o /dev/null -H "Origin: $WEB" $API/api/health | grep -i allow-origin || echo BLOCKED
+for u in / /deals/P021 /shortlist /assumptions; do curl -s -o /dev/null -w "web $u %{http_code}\n" $WEB$u; done
+echo "shortlist: $(curl -s $API/api/shortlist)"
+curl -s -o /dev/null -w "youtube %{http_code}\n" -L https://youtu.be/NVTeWEK0tf0
+echo "== git"; git fetch -q origin; git status -sb | head -1; echo "uncommitted: $(git status --short | wc -l)"; gh repo view [redacted]/intern-build-challenge --json visibility --jq .visibility
+gh run list -R [redacted]/intern-build-challenge --limit 1 --json conclusion,headSha --jq '.[0]|"CI \(.conclusion) \(.headSha[0:7]) / HEAD '$(git rev-parse --short HEAD)'"'
+echo "== docs"; grep -rn -E "TODO|DRAFT|\[ \]" README.md SUBMISSION.md AI_LOG.md DECISION_LOG.md || echo "no TODO/DRAFT/unticked"
+echo "Me-TODOs in PROMPTS.md: $(grep -c 'Me:\*\* _TODO' docs/ai-history/PROMPTS.md)"
+for f in AI-Log Decision-Log; do printf "$f "; pdfinfo docs/pdf/DealDesk-$f.pdf | grep Pages; done
+for f in README.md AI_LOG.md DECISION_LOG.md SUBMISSION.md docs/ai-history/README.md docs/ai-history/PROMPTS.md docs/ai-history/claude-code-transcript.md docs/DESIGN.md docs/DATABASE.md docs/DEPLOYMENT.md; do test -f $f || echo "MISSING $f"; done; echo files-ok
+```
+
+Output:
+
+```
+== live
+{"status":"ok","database":"ok","version":"68e5969"}
+All good.
+CORS: access-control-allow-origin: https://intern-build-challenge.vercel.app
+web / 200
+web /deals/P021 200
+web /shortlist 200
+web /assumptions 200
+shortlist: [{"property_id":"P011","note":"","strategy":"flip","created_at":"2026-12-22T08:07:51.946233+00:00","deal":{"id":"P011","address":"1264 Willow Blvd","city":"Indianapolis","state":"IN","zip":"46217","property_type":"Single Family","beds":2.0,"baths":1.5,"sqft":1770.0,"list_price":187000.0,"days_listed":5,"status":"Active","rating":"great","reasons":[{"kind":"good","text":"Net profit $47,940 after all costs (target $30,000+)"},{"kind":"good","text":"ROI 20.0% on $240,020 invested"},{"kind":"good","text":"Meets the 70% rule (max offer $198,100)"},{"kind":"good","text":"Still profitable if repairs run 208% over"}],"notes":[],"metrics":{"net_profit":47940.0,"roi":0.19973335555370386,"meets_70_rule":true,"cap_rate":0.06636713286713286,"cash_on_cash":0.04503398087108257,"monthly_cash_flow":332.3132505111968},"issue_count":0,"has_blocking_issue":false,"has_overrides":false,"shortlisted":true,"shortlist_strategy":"flip","top_pick_eligible":true},"compare":{"list_price":187000.0,"arv_estimate":313000.0,"repair_estimate":21000.0,"rent_estimate_monthly":2220.0,"flip_rating":"great","rental_rating":"pass","total_investment":240020.0,"max_offer_70":198100.0,"repair_overrun_buffer":2.075324675324675,"noi":15184.8,"cash_invested":88550.0}},{"property_id":"P022","note":"","strategy":"rental","created_at":"2026-12-22T08:08:37.567076+00:00","deal":{"id":"P022","address":"4166 Pine Ave","city":"Houston","state":"TX","zip":"77099","property_type":"Single Family","beds":3.0,"baths":1.5,"sqft":1575.0,"list_price":94000.0,"days_listed":5,"status":"Pending","rating":"great","reasons":[{"kind":"good","text":"Cash-on-cash 12.1% (target 10%+)"},{"kind":"good","text":"Cash flow $454/month after mortgage"},{"kind":"good","text":"Cap rate 9.6% on all-in cost"},{"kind":"good","text":"Rent is 1.40% of all-in cost (meets the 1% rule)"}],"notes":[{"kind":"warn","text":"Pending: already under contract, likely unavailable"}],"metrics":{"net_profit":18700.0,"roi":0.15436684827472347,"meets_70_rule":true,"cap_rate":0.09593766233766234,"cash_on_cash":0.1211631309063137,"monthly_cash_flow":454.3617408986764},"issue_count":0,"has_blocking_issue":false,"has_overrides":false,"shortlisted":true,"shortlist_strategy":"rental","top_pick_eligible":false},"compare":{"list_price":94000.0,"arv_estimate":152000.0,"repair_estimate":11000.0,"rent_estimate_monthly":1620.0,"flip_rating":"ok","rental_rating":"great","total_investment":121140.0,"max_offer_70":95400.0,"repair_overrun_buffer":1.5454545454545452,"noi":11080.8,"cash_invested":45000.0}}]
+youtube 200
+== git
+## main...origin/main
+uncommitted:        0
+PUBLIC
+CI success e5a7e73 / HEAD e5a7e73
+== docs
+no TODO/DRAFT/unticked
+Me-TODOs in PROMPTS.md: 16
+AI-Log Pages:           1
+Decision-Log Pages:           1
+files-ok
+```
+
+</details>
+
+**Claude:**
+
+Your submission is ready. Every required check passed. There are two small things to decide before you send it.
+
+**Checked just now:**
+
+| Area | Result |
+| --- | --- |
+| Live app (deals, a deal page, shortlist, settings) | ✅ All pages load |
+| Live API and database | ✅ Healthy, smoke test passed |
+| The site can reach the API (CORS) | ✅ |
+| Video https://youtu.be/NVTeWEK0tf0 | ✅ Opens |
+| GitHub repo | ✅ Public, matches your Mac, nothing left to push |
+| CI on the latest commit | ✅ Passed |
+| README, SUBMISSION.md, AI log, decision log | ✅ No TODOs, no drafts, every box ticked |
+| AI log and decision log | ✅ 1 page each |
+| All required files present | ✅ |
+
+**Two things to decide:**
+
+1. **16 `**Me:** _TODO_` lines in the prompt log** (`docs/ai-history/PROMPTS.md`). A reviewer opening that file will see them. Either write a short line in your own words for each, or I can remove those lines so the file looks finished.
+2. **Your live shortlist has two saved houses:** 1264 Willow Blvd (P011, saved as a flip) and 4166 Pine Ave (P022, saved as a rental). They were saved at about 3:07 AM EST, after my recording script finished. My scripts only ever touched 754 Mesquite Dr and always removed it, so these are probably yours from testing. Keeping them is fine, since reviewers will see a working shortlist. If you'd like reviewers to start with an empty one, delete them on the Shortlist page.
+
+**One reminder:** if you haven't reset the Neon password since pasting it in chat, do that before submitting. Then paste the new connection string into Render's `DATABASE_URL`.
+
+Then send the form, copying the values from SUBMISSION.md. Open the live app a minute beforehand so the free server is awake.
+
+---
+
+<a id="prompt-68"></a>
+
+## Prompt 68
+
+> Remove the "Me: TODO" lines and push.
+
+<details><summary>🔧 Bash: List all Me lines in the prompt log</summary>
+
+```bash
+grep -n "Me:\*\*" docs/ai-history/PROMPTS.md | cut -c1-90
+```
+
+Output:
+
+```
+14:**Me:** Understood the requirements. Leaned toward Track 3 at first.
+27:**Me:** Interrupted it to rethink the track (next prompt).
+60:**Me:** _TODO: rewrite the drafted sections in my own words; redo the P004 check with a
+76:**Me:** Used this to understand the product well enough to explain it in the video.
+95:**Me:** _TODO: one line on whether the new shortlist is clear to me now._
+111:**Me:** _TODO: one line on how the redesign feels to use._
+118:**Me:** _TODO: one line in my own words on what an assumption is._
+125:**Me:** _TODO: one line on whether this is easier to read._
+132:**Me:** _TODO: one line on whether the sliders make sense to me now._
+145:**Me:** _TODO_
+152:**Me:** _TODO_
+159:**Me:** _TODO_
+166:**Me:** _TODO_
+181:**Me:** _TODO_
+188:**Me:** _TODO_
+195:**Me:** _TODO_
+205:**Me:** _TODO_
+221:**Me:** _TODO_
+228:**Me:** _TODO_
+```
+
+</details>
+
+<details><summary>🔧 Bash: Remove the TODO lines and list the newest prompt numbers</summary>
+
+```bash
+python3 - <<'EOF'
+p='docs/ai-history/PROMPTS.md'; lines=open(p).read().split('\n')
+out=[l for l in lines if not l.startswith('**Me:** _TODO')]
+print('removed', len(lines)-len(out))
+open(p,'w').write('\n'.join(out))
+EOF
+grep -c "_TODO" docs/ai-history/PROMPTS.md; grep -n "Me:\*\*" docs/ai-history/PROMPTS.md | cut -c1-80; sed -n 3p docs/ai-history/PROMPTS.md
+python3 -I scripts/export_transcript.py ~/.claude/projects/-Users-[user]-Desktop-build/11cbcebf-6078-46da-8e7b-a9ad174d553a.jsonl /private/tmp/claude-501/s/390470065943/scratchpad/exp/t.md "[email removed]" "$HOME" "$(whoami)" [redacted] [redacted] [redacted] [user]2022 [redacted] [redacted] [redacted] [redacted] >/dev/null; python3 -I -c "
+import re;b=open('/private/tmp/claude-501/s/390470065943/scratchpad/exp/t.md').read().split('## My prompts',1)[1]
+for m in re.finditer(r'<a id=\"prompt-(\d+)\"></a>\n\n## Prompt \d+[^\n]*\n\n((?:> [^\n]*\n?|>\n)+)',b):
+    if int(m.group(1))>=65: print(m.group(1), ' '.join(m.group(2).split())[:90])"
+```
+
+Output:
+
+```
+removed 16
+0
+14:**Me:** Understood the requirements. Leaned toward Track 3 at first.
+27:**Me:** Interrupted it to rethink the track (next prompt).
+75:**Me:** Used this to understand the product well enough to explain it in the 
+My prompts in order, with their grammar and wording improved for clarity while preserving what I asked and the meaning of each request. The AI and Me sections record what happened in response and what I did with the results.
+65 > Did you push this to GitHub?
+66 > Did you also add how long it took?
+67 > Check one last time that everything is ready for submission.
+68 > Remove the "Me: TODO" lines and push.
+```
+
+</details>
+
+**Claude:**
+
+All 16 TODO lines are gone, and your 3 real "Me" notes stay. I'll also add corrected wording for your last four prompts so the transcript stays consistent, then push:
+
+<details><summary>🔧 Bash: Re-export transcript, verify, commit and push</summary>
+
+```bash
+python3 - <<'EOF'
+import json
+p='docs/ai-history/prompt-cleanups.json'; d=json.load(open(p))
+d['prompts'].update({
+ "65":"Did you push this to GitHub?",
+ "66":"Did you also add how long it took?",
+ "67":"Check one last time that everything is ready for submission.",
+ "68":"Remove the \"Me: TODO\" lines and push.",
+})
+open(p,'w').write(json.dumps(d,indent=2,ensure_ascii=False)+"\n")
+EOF
+python3 -I scripts/export_transcript.py ~/.claude/projects/-Users-[user]-Desktop-build/11cbcebf-6078-46da-8e7b-a9ad174d553a.jsonl docs/ai-history/claude-code-transcript.md "[email removed]" "$HOME" "$(whoami)" [redacted] [redacted] [redacted] [user]2022 [redacted] [redacted] [redacted] [redacted] && python3 -I -c "
+import re;t=open('docs/ai-history/claude-code-transcript.md').read()
+r={k:len(re.findall(p,t,re.I)) for k,p in {'pw':r'[redacted]|npg_[A-Za-z0-9]{6}','email':r'[\w.+-]+@gmail\.com','home':r'/Users/\w+','host':r'[redacted]|pooler\.c-','phone':r'(?<!\d)\d{3}-\d{3}-\d{4}(?!\d)|[redacted]'}.items()}
+print(r); assert not any(r.values())" && git add -A && git status --short && git commit -q -m "Prompt log: remove unfilled 'Me' TODO lines; transcript re-exported" && git push -q origin main && git log --oneline -1 && git status -sb | head -1
 ```
 
 </details>

@@ -62,6 +62,10 @@
     "61": "Ready.",
     "62": "Done reading.",
     "63": "You didn't combine them: the walkthrough video has no sound.",
-    "64": "Here's the video: https://youtu.be/NVTeWEK0tf0. Don't add the video folder to the repo, and put every unnecessary folder in .gitignore."
+    "64": "Here's the video: https://youtu.be/NVTeWEK0tf0. Don't add the video folder to the repo, and put every unnecessary folder in .gitignore.",
+    "65": "Did you push this to GitHub?",
+    "66": "Did you also add how long it took?",
+    "67": "Check one last time that everything is ready for submission.",
+    "68": "Remove the \"Me: TODO\" lines and push."
   }
 }
