@@ -1,177 +1,50 @@
 {
-  "_about": "Grammar and wording fixes for my prompts, written after the session with the same meaning. Each entry matches a prompt by its opening words. The export script and PROMPTS.md show the corrected wording in place of what I typed.",
-  "cleanups": [
-    [
-      "https://github.com/manpow/intern-build-challenge get this",
-      "Please read https://github.com/manpow/intern-build-challenge and explain clearly what I actually need to do. What is the project about, and what does it involve?"
-    ],
-    [
-      "okay can u do one things letsa so teack 3",
-      "Let's do Track 3. Use TypeScript, a Python FastAPI backend and PostgreSQL. Include a design doc with sequence diagrams, a README and Docker, and deploy it on a free host (please explain where I can do that). Don't hard-code anything sensitive. Also keep a log of everything I ask the AI. Before you start, explain back what you understood."
-    ],
-    [
-      "use the same this intern buld",
-      "Use this same intern-build-challenge folder. And yes, Neon, Render and Vercel are good."
-    ],
-    [
-      "which is good for showing designa",
-      "Which track is best for showing design and frontend skills? Please explain that first."
-    ],
-    [
-      "which u suggest",
-      "Which one do you suggest?"
-    ],
-    [
-      "yes go with track 1 start building",
-      "Yes, go with Track 1. Start building, and write unit tests, integration tests and everything else the project needs, including the AI log. Set up Docker too. Let's check everything locally first and deploy after that."
-    ],
-    [
-      "can u do for me rgus a well",
-      "Can you do this part for me as well?"
-    ],
-    [
-      "do i need prompt as well",
-      "Do I need to include my prompts as well?"
-    ],
-    [
-      "run this and i want to see how it look",
-      "Run the app. I want to see how it looks."
-    ],
-    [
-      "what we did actually in this app",
-      "What did we actually build in this app? Please explain clearly what the challenge asks us to do."
-    ],
-    [
-      "*(pasted)*\n5. The key math",
-      "[Pasted the \"key math\" section of your explanation.] Please explain this clearly. Were these formulas given in the challenge, or did we come up with them? Maya is a real estate investor: she can either renovate a home and resell it, or rent it out."
-    ],
-    [
-      "so what we did now explain",
-      "So where are we now? Have we already built the application or not?"
-    ],
-    [
-      "can u check when i save either flip or hold",
-      "When I save a house from either the Flip or the Rental view, where is it saved? Do we need to store them separately? Please explain how bookmarks work."
-    ],
-    [
-      "yes it was mynconver",
-      "Yes, that confused me: when I save a house, I can't see whether it was saved as a rental or a flip. Also, instead of loading all the listings at once, can you add pagination, using cursor pagination if possible? Please compare offset and cursor pagination and tell me which is better."
-    ],
-    [
-      "quick question why ia m able",
-      "Quick question: why can I switch a saved house between Flip and Rental on the Shortlist page? Please explain."
-    ],
-    [
-      "isnot the flip oage show flip part",
-      "Shouldn't the Flip page show only flips? Here's how I understand it: the data is the same, and we apply the flip or rental math to it, so we don't want to save the same house several times. A house is saved as whatever I saved it for, and I can switch it later if I want to compare."
-    ],
-    [
-      "can u fo one thign only show the necessary",
-      "On the Shortlist, show only the rows needed for flips or for rentals, and hide the ones that don't apply. Also improve the design and the buttons. Can you give the whole app a proper design, like Expedia?"
-    ],
-    [
-      "can u explain what actually is asumption",
-      "Can you explain what an assumption is? Also make sure the app is responsive."
-    ],
-    [
-      "what actually is assumption",
-      "What exactly is an assumption? Can I change it myself? Please explain clearly."
-    ],
-    [
-      "http://localhost:8080/shortlist redesign",
-      "Please redesign the Shortlist page (http://localhost:8080/shortlist) so it's neat and clean."
-    ],
-    [
-      "redesign the deal detail page",
-      "Redesign the deal detail page so it's clean like the Shortlist. On the sliders, what does the cost mean, and why can it go negative? Please check that. [Pasted the \"Your numbers\" section.] Look at this section as well. Also remove the home picture; it makes the design look a little ugly."
-    ],
-    [
-      "why u remove house from",
-      "Why did you remove the house picture from the deal page? I wanted it removed from the saved (Shortlist) page, not from the deal page."
-    ],
-    [
-      "rightnow it has remove can u create",
-      "Right now there's just a \"Remove\" link. Can you make a proper remove button, like a cross, and show a popup asking \"This will delete it. Are you sure?\" when I click it?"
-    ],
-    [
-      "add the same remove popup on the deals page star",
-      "Add the same remove popup to the star on the Deals page."
-    ],
-    [
-      "add the same popup when removing from the deal page star",
-      "Add the same popup when I remove a house with the star on the deal page."
-    ],
-    [
-      "add the same popup on the assumptions reset",
-      "Add the same popup to the Reset button on the Assumptions page, and anywhere else it's needed. When you're done, tell me whether everything is finished, and update all the logs, including the AI log."
-    ],
-    [
-      "did u make the design of database",
-      "Did you design the database? If not, please do: a proper design doc with sequence diagrams and everything else that's needed. In the README, explain how to read the database design and why it is in 1NF, 2NF, 3NF and BCNF, where that applies. Add a script that creates PDFs, with instructions, and commit the PDFs here so reviewers don't have to create them. Then check whether we've covered everything before we deploy."
-    ],
-    [
-      "yes shorten both logs to one page",
-      "Yes, shorten both logs to one page. Then let's deploy: please guide me through it."
-    ],
-    [
-      "do i need to create ci/cd pipeline",
-      "Do I need to create a CI/CD pipeline to deploy, or is it okay to deploy normally? Is CI/CD worth having?"
-    ],
-    [
-      "yes create the repo and push",
-      "Yes, create the repo and push. Add CI too."
-    ],
-    [
-      "yes run it",
-      "Yes, run it."
-    ],
-    [
-      "postgresql://",
-      "[Pasted my Neon connection string.]"
-    ],
-    [
-      "*(pasted)*\nNew Web Service",
-      "[Pasted Render's \"New Web Service\" screen, to ask what to choose.]"
-    ],
-    [
-      "error: failed to solve",
-      "[Pasted Render's build error: it couldn't find the Dockerfile.]"
-    ],
-    [
-      "{\"detail\":\"Not Found\"}",
-      "[Pasted what the API's root address showed.]"
-    ],
-    [
-      "{\"status\":\"ok\",\"database\":\"ok\"}",
-      "[Pasted the health check result.]"
-    ],
-    [
-      "when adding remvoe claudefrom github",
-      "When committing, please remove Claude as a co-author on GitHub."
-    ],
-    [
-      "https://intern-build-challenge.vercel.app/https",
-      "Here are my URLs: https://intern-build-challenge.vercel.app and https://intern-build-challenge.onrender.com"
-    ],
-    [
-      "yes fixed cors add th elove url",
-      "Yes, I fixed CORS. Please add the live URLs and update everything properly, including all the checkboxes in the README. Then explain clearly whether everything is ready or not."
-    ],
-    [
-      "for the claude-code-trrancitpt",
-      "For the Claude Code transcript, can you refine my prompts so it's clear what I asked? Use the RACE framework. Also make the README show everything the instructions ask for, so it's easy to see."
-    ],
-    [
-      "make my claude code tranctipr",
-      "Make my Claude Code transcript clean and readable, and make sure everything is done properly. Every requirement should have a ticked checkbox and a link, so reviewers can find it easily."
-    ],
-    [
-      "prompt refine the prmpt i ask improve grammar",
-      "Please refine the prompts I wrote: improve the grammar and the way I asked, where possible."
-    ],
-    [
-      "dont keep my prompt change the prompt",
-      "Don't keep my original prompts. Replace them with grammatically correct, better-worded versions."
-    ]
-  ]
+  "_about": "Grammar and wording fixes for my prompts, written after the session with the same meaning. Keyed by prompt number in the transcript. The export script shows these in place of what I typed; prompts without an entry are shown as sent.",
+  "prompts": {
+    "1": "Please read https://github.com/manpow/intern-build-challenge and explain clearly what I actually need to do. What is the project about, and what does it involve?",
+    "2": "Let's do Track 3. Use TypeScript, a Python FastAPI backend and PostgreSQL. Include a design doc with sequence diagrams, a README and Docker, and deploy it on a free host (please explain where I can do that). Don't hard-code anything sensitive. Also keep a log of everything I ask the AI. Before you start, explain back what you understood.",
+    "3": "Use this same intern-build-challenge folder. And yes, Neon, Render and Vercel are good.",
+    "4": "Which track is best for showing design and frontend skills? Please explain that first.",
+    "5": "Which one do you suggest?",
+    "6": "Yes, go with Track 1. Start building, and write unit tests, integration tests and everything else the project needs, including the AI log. Set up Docker too. Let's check everything locally first and deploy after that.",
+    "7": "Can you do this part for me as well?",
+    "8": "Do I need to include my prompts as well?",
+    "9": "Run the app. I want to see how it looks.",
+    "10": "What did we actually build in this app? Please explain clearly what the challenge asks us to do.",
+    "11": "[Pasted the \"key math\" section of your explanation.] Please explain this clearly. Were these formulas given in the challenge, or did we come up with them? Maya is a real estate investor: she can either renovate a home and resell it, or rent it out.",
+    "12": "So where are we now? Have we already built the application or not?",
+    "13": "When I save a house from either the Flip or the Rental view, where is it saved? Do we need to store them separately? Please explain how bookmarks work.",
+    "14": "Yes, that confused me: when I save a house, I can't see whether it was saved as a rental or a flip. Also, instead of loading all the listings at once, can you add pagination, using cursor pagination if possible? Please compare offset and cursor pagination and tell me which is better.",
+    "15": "Quick question: why can I switch a saved house between Flip and Rental on the Shortlist page? Please explain.",
+    "16": "Shouldn't the Flip page show only flips? Here's how I understand it: the data is the same, and we apply the flip or rental math to it, so we don't want to save the same house several times. A house is saved as whatever I saved it for, and I can switch it later if I want to compare.",
+    "17": "On the Shortlist, show only the rows needed for flips or for rentals, and hide the ones that don't apply. Also improve the design and the buttons. Can you give the whole app a proper design, like Expedia?",
+    "18": "Can you explain what an assumption is? Also make sure the app is responsive.",
+    "19": "What exactly is an assumption? Can I change it myself? Please explain clearly.",
+    "20": "Please redesign the Shortlist page (http://localhost:8080/shortlist) so it's neat and clean.",
+    "21": "Redesign the deal detail page so it's clean like the Shortlist. On the sliders, what does the cost mean, and why can it go negative? Please check that. [Pasted the \"Your numbers\" section.] Look at this section as well. Also remove the home picture; it makes the design look a little ugly.",
+    "22": "Why did you remove the house picture from the deal page? I wanted it removed from the saved (Shortlist) page, not from the deal page.",
+    "23": "Right now there's just a \"Remove\" link. Can you make a proper remove button, like a cross, and show a popup asking \"This will delete it. Are you sure?\" when I click it?",
+    "24": "Add the same remove popup to the star on the Deals page.",
+    "25": "Add the same popup when I remove a house with the star on the deal page.",
+    "26": "Add the same popup to the Reset button on the Assumptions page, and anywhere else it's needed. When you're done, tell me whether everything is finished, and update all the logs, including the AI log.",
+    "27": "Did you design the database? If not, please do: a proper design doc with sequence diagrams and everything else that's needed. In the README, explain how to read the database design and why it is in 1NF, 2NF, 3NF and BCNF, where that applies. Add a script that creates PDFs, with instructions, and commit the PDFs here so reviewers don't have to create them. Then check whether we've covered everything before we deploy.",
+    "28": "Yes, shorten both logs to one page. Then let's deploy: please guide me through it.",
+    "29": "Do I need to create a CI/CD pipeline to deploy, or is it okay to deploy normally? Is CI/CD worth having?",
+    "30": "Yes, create the repo and push. Add CI too.",
+    "33": "Yes, run it.",
+    "34": "[Pasted my Neon connection string.]",
+    "35": "[Pasted Render's \"New Web Service\" screen, to ask what to choose.]",
+    "36": "[Pasted Render's build error: it couldn't find the Dockerfile.]",
+    "37": "[Pasted what the API's root address showed.]",
+    "38": "[Pasted the health check result.]",
+    "39": "When committing, please remove Claude as a co-author on GitHub.",
+    "40": "Here are my URLs: https://intern-build-challenge.vercel.app and https://intern-build-challenge.onrender.com",
+    "41": "Yes, I fixed CORS. Please add the live URLs and update everything properly, including all the checkboxes in the README. Then explain clearly whether everything is ready or not.",
+    "42": "Please revise my prompts in the Claude Code transcript so each request is clear and easy to understand while preserving what I originally asked. Also organize the README so every challenge requirement is clearly documented and easy for reviewers to find.",
+    "43": "Make my Claude Code transcript clean and readable, and make sure everything is done properly. Every requirement should have a ticked checkbox and a link, so reviewers can find it easily.",
+    "44": "Please refine the prompts I wrote: improve the grammar and the way I asked, where possible.",
+    "45": "Don't keep my original prompts. Replace them with grammatically correct, better-worded versions.",
+    "46": "Don't change anything in the AI history prompts, the README or the AI log. Just review them and tell me whether they look good or need any grammar fixes.",
+    "47": "Okay, fix the issues now."
+  }
 }

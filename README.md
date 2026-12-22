@@ -22,7 +22,7 @@ Helps a real estate investor turn 40 weekly listings into the 3 worth a closer l
 | API | https://intern-build-challenge.onrender.com ([health](https://intern-build-challenge.onrender.com/api/health), [interactive docs](https://intern-build-challenge.onrender.com/docs)) |
 | Repo | https://github.com/CoolSubash/intern-build-challenge |
 | Video (3–5 min) | _TODO: add link_ |
-| AI interaction history | [docs/ai-history/](docs/ai-history/): [prompt log with RACE-refined prompts](docs/ai-history/PROMPTS.md) and the [full transcript](docs/ai-history/claude-code-transcript.md) |
+| AI interaction history | [docs/ai-history/](docs/ai-history/): [prompt log](docs/ai-history/PROMPTS.md) and the [full transcript](docs/ai-history/claude-code-transcript.md) |
 | AI log (one page) | [AI_LOG.md](AI_LOG.md) |
 | Decision log (one page) | [DECISION_LOG.md](DECISION_LOG.md) |
 | Everything as PDF | [docs/pdf/DealDesk-Documentation.pdf](docs/pdf/DealDesk-Documentation.pdf) (one file), or each document in [docs/pdf/](docs/pdf/) |
@@ -41,7 +41,7 @@ Helps a real estate investor turn 40 weekly listings into the 3 worth a closer l
 
 ### Track 1 floor
 
-- [x] **Maya can see the listings and narrow them down fast.** A Top 3 per plan, then every listing ranked, with search and filters for city, max price, min beds and hiding Pending listings.
+- [x] **Maya can see the listings and narrow them down fast.** A Top 3 per plan, then every listing ranked, with search and filters for city, max price, min beds, rating and hiding Pending listings.
 - [x] **Maya can open one listing and tell in under a minute whether it's a good deal, and why.** A verdict at the top with its reasons, then the formulas with her numbers filled in.
 - [x] **Maya can save or shortlist properties, and the shortlist persists.** Stored in PostgreSQL, with the plan it was saved for and an optional note.
 - [x] **The return calculations are tested.** [backend/tests/unit/](backend/tests/unit/), checked against hand-worked examples.
@@ -122,7 +122,7 @@ docker-compose.yml      Postgres + API + nginx-served frontend
 Requires Docker Desktop.
 
 ```bash
-git clone <this repo> && cd <repo>
+git clone https://github.com/CoolSubash/intern-build-challenge.git && cd intern-build-challenge
 cp .env.example .env            # then set your own POSTGRES_PASSWORD
 docker compose up --build
 ```
@@ -220,7 +220,8 @@ properties (id PK) ──1 : 0..1── shortlist_items (property_id FK, UNIQUE)
 - **Nothing calculated is stored.** Profit, ratings and rank are worked out when they are read, so changing an assumption can never leave stale numbers behind.
 - **Normalization:** all tables meet **BCNF** for the facts they store. Every determinant is a key, including `shortlist_items.property_id`, which is a key because of its `UNIQUE` constraint.
 - **Three deliberate exceptions, each explained with the fully normalized alternative:**
-  - two small JSONB columns: Maya's corrections, and her assumptions
+  - Maya's corrections, stored as one small JSONB column
+  - her assumptions, stored as one small JSONB column
   - city and state kept next to ZIP, because listing data is kept exactly as delivered and flagged, not "fixed"
 
   See [DATABASE.md, sections 5 and 6](docs/DATABASE.md).

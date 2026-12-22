@@ -4,7 +4,7 @@ The challenge asks for the full history from every AI tool used.
 
 | File | What it is |
 | --- | --- |
-| [PROMPTS.md](PROMPTS.md) | **Start here.** Every prompt in order, with the grammar corrected, plus a RACE version (Role, Action, Context, Expectation), what the AI did, and what I did with it |
+| [PROMPTS.md](PROMPTS.md) | **Start here.** Every prompt in order, with the grammar corrected, what the AI did, and what I did with it |
 | [claude-code-transcript.md](claude-code-transcript.md) | Full export of the Claude Code session: a clickable list of my prompts, then every prompt, reply, command and output. Tool calls are folded; click to expand |
 
 All AI work was done in one tool, Claude Code, in one session.
@@ -15,7 +15,7 @@ All AI work was done in one tool, Claude Code, in one session.
 [`scripts/export_transcript.py`](../../scripts/export_transcript.py), which keeps every prompt, reply, tool call and output,
 and replaces personal details (email, home folder, name, tokens, database passwords and hosts) with placeholders.
 It changes the layout (folding tool calls, labelling automatic messages) and shows my prompts with the grammar
-corrected, using [prompt-cleanups.json](prompt-cleanups.json). Claude's replies, commands and outputs are not changed.
+corrected, using [prompt-cleanups.json](prompt-cleanups.json) (keyed by prompt number). Claude's replies, commands and outputs are not changed.
 
 **Re-export at the end of the 24 hours** so it includes the deploy work too:
 

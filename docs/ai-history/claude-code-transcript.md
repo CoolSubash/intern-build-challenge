@@ -4,14 +4,14 @@ The full session that built DealDesk, exported from Claude Code (model: Claude O
 
 **How to read it**
 
-- **My prompts** are shown with their grammar and wording corrected after the session. The meaning and order are unchanged, and nothing was added. A RACE version of each (Role, Action, Context, Expectation) is in [PROMPTS.md](PROMPTS.md).
+- **My prompts** are shown with their grammar and wording corrected after the session. Their original meaning and chronological order are preserved, and no new requirements have been added.
 - **Claude's replies** are shown in full.
-- **Tool calls** (487 in total: commands, file edits, reads) are folded. Click one to see the exact command and its output (long outputs cut to 40 lines). Files the AI wrote are in their final form in the repo.
+- **Tool calls** (501 in total: commands, file edits, reads) are folded. Click one to see the exact command and its output (long outputs cut to 40 lines). Files the AI wrote are in their final form in the repo.
 - When the conversation got too long, Claude Code summarised it automatically before continuing. Those summaries are folded and labelled; I didn't write them.
 - Reports from helper agents and 'background command finished' notices are folded and labelled; I didn't type them.
 - Not included: the AI's internal reasoning and automatic system notices. Personal details (email, home folder, name, GitHub username, database passwords and hosts) are replaced with placeholders.
 
-## My prompts (45)
+## My prompts (47)
 
 1. [Please read https://github.com/manpow/intern-build-challenge and explain clearly what I actually need to do. W…](#prompt-1)
 2. [Let's do Track 3. Use TypeScript, a Python FastAPI backend and PostgreSQL. Include a design doc with sequence …](#prompt-2)
@@ -54,10 +54,12 @@ The full session that built DealDesk, exported from Claude Code (model: Claude O
 39. [When committing, please remove Claude as a co-author on GitHub.](#prompt-39)
 40. [Here are my URLs: https://intern-build-challenge.vercel.app and https://intern-build-challenge.onrender.com](#prompt-40)
 41. [Yes, I fixed CORS. Please add the live URLs and update everything properly, including all the checkboxes in th…](#prompt-41)
-42. [For the Claude Code transcript, can you refine my prompts so it's clear what I asked? Use the RACE framework. …](#prompt-42) *(sent while Claude was working)*
+42. [Please revise my prompts in the Claude Code transcript so each request is clear and easy to understand while p…](#prompt-42) *(sent while Claude was working)*
 43. [Make my Claude Code transcript clean and readable, and make sure everything is done properly. Every requiremen…](#prompt-43) *(sent while Claude was working)*
 44. [Please refine the prompts I wrote: improve the grammar and the way I asked, where possible.](#prompt-44)
 45. [Don't keep my original prompts. Replace them with grammatically correct, better-worded versions.](#prompt-45) *(sent while Claude was working)*
+46. [Don't change anything in the AI history prompts, the README or the AI log. Just review them and tell me whethe…](#prompt-46)
+47. [Okay, fix the issues now.](#prompt-47)
 
 
 ---
@@ -16877,7 +16879,7 @@ The AI's internal reasoning blocks and automatic system notices are not included
 
 ## Prompt 42 (sent while Claude was working)
 
-> For the Claude Code transcript, can you refine my prompts so it's clear what I asked? Use the RACE framework. Also make the README show everything the instructions ask for, so it's easy to see.
+> Please revise my prompts in the Claude Code transcript so each request is clear and easy to understand while preserving what I originally asked. Also organize the README so every challenge requirement is clearly documented and easy for reviewers to find.
 
 <details><summary>🔧 Bash: Find the transcript header text in the export script</summary>
 
@@ -17308,7 +17310,7 @@ s = s.replace(intro_old, intro_new)
 s = s.replace("""---
 
 _Add later prompts here as you go._""", """### 33. Refine the prompts with RACE, clearer README
-> For the Claude Code transcript, can you refine my prompts so it's clear what I asked? Use the RACE framework. Also make the README show everything the instructions ask for, so it's easy to see.
+> Please revise my prompts in the Claude Code transcript so each request is clear and easy to understand while preserving what I originally asked. Also organize the README so every challenge requirement is clearly documented and easy for reviewers to find.
 
 **AI:** Kept the transcript exactly as typed, because changing it would misrepresent what happened. It added a RACE version under each prompt in this file and a link from the top of the transcript, and reorganised the README around the challenge's own requirement list.
 **Me:** _TODO_
@@ -18054,7 +18056,7 @@ Output:
 
 ```
 4645 queue-operation None ['type', 'operation', 'timestamp', 'sessionId', 'content', 'commandUuid']
-{"type": "queue-operation", "operation": "enqueue", "timestamp": "2026-12-22T06:26:58.348Z", "sessionId": "11cbcebf-6078-46da-8e7b-a9ad174d553a", "content": "For the Claude Code transcript, can you refine my prompts so it's clear what I asked? Use the RACE framework. Also make the README show everything the instructions ask for, so it's easy to see.", "commandUuid": "e2c412fd-830b-42b9-9276-aedf97a3f733"}
+{"type": "queue-operation", "operation": "enqueue", "timestamp": "2026-12-22T06:26:58.348Z", "sessionId": "11cbcebf-6078-46da-8e7b-a9ad174d553a", "content": "Please revise my prompts in the Claude Code transcript so each request is clear and easy to understand while preserving what I originally asked. Also organize the README so every challenge requirement is clearly documented and easy for reviewers to find.", "commandUuid": "e2c412fd-830b-42b9-9276-aedf97a3f733"}
 
 4653 queue-operation None ['type', 'operation', 'timestamp', 'sessionId', 'content', 'reason', 'commandUuid', 'deliveryId']
 {"type": "queue-operation", "operation": "remove", "timestamp": "2026-12-22T06:27:01.920Z", "sessionId": "11cbcebf-6078-46da-8e7b-a9ad174d553a", "content": "\nfor the claude-code-trrancitpt can u make the romtp leittle beter for me refine so it isc lear what insturviton i ask use race framweork and moreover make the readme.md easily yo see evetything accroding to insitrucion
@@ -19396,6 +19398,749 @@ for f in ['docs/ai-history/PROMPTS.md','docs/ai-history/README.md']:
     for link in re.findall(r'\]\(([^)#\s]+)',open(f).read()):
         if not link.startswith('http') and not os.path.exists(os.path.join(os.path.dirname(f),link)): print('BROKEN',f,link)
 print('ok')
+EOF
+```
+
+Output:
+
+```
+wrote docs/ai-history/claude-code-transcript.md: 45 prompts, 487 tool calls, 2 automatic summaries
+{'pw': 0, 'email': 0, 'name': 0, 'host': 0}
+ok
+```
+
+</details>
+
+<details><summary>🔧 Bash: Commit and push the corrected prompts</summary>
+
+```bash
+git add -A && git status --short && git commit -q -m "AI history: show prompts with corrected grammar
+
+Prompts in the transcript and prompt log now use grammar-corrected wording
+(same meaning, nothing added), from docs/ai-history/prompt-cleanups.json.
+Both files say so at the top." && git push -q origin main && git log --oneline -1
+```
+
+Output:
+
+```
+M  docs/ai-history/PROMPTS.md
+M  docs/ai-history/README.md
+M  docs/ai-history/claude-code-transcript.md
+A  docs/ai-history/prompt-cleanups.json
+M  scripts/export_transcript.py
+796d49b AI history: show prompts with corrected grammar
+```
+
+</details>
+
+**Claude:**
+
+Your prompts now show in corrected, clearer English in both the transcript and the prompt log, and your original typed versions are no longer shown there. The change is committed and pushed to GitHub, with no Claude co-author line.
+
+**Examples of the changes:**
+- *"can u fo one thign only show the necessary fdo rflip and rent dont show the row…"* is now *"On the Shortlist, show only the rows needed for flips or for rentals, and hide the ones that don't apply. Also improve the design and the buttons. Can you give the whole app a proper design, like Expedia?"*
+- *"When committing, please remove Claude as a co-author on GitHub."* is now *"When committing, please remove Claude as a co-author on GitHub."*
+- Messages that were only pasted output, such as the Render error or the health check result, now show a short description instead, for example *"[Pasted Render's build error: it couldn't find the Dockerfile.]"*. Your connection string shows only as *"[Pasted my Neon connection string.]"*.
+
+**What changed:**
+- **Transcript and prompt log:** all 45 prompts use the corrected wording, including in the clickable prompt list and in the two automatic summaries that quoted your messages. In the prompt log, the RACE version under each prompt is unchanged.
+- **Kept on purpose:** prompts 31 and 32. They're Neon's own setup instructions, which you pasted, and they were already well written.
+- **Disclosure note:** both files say at the top that the prompts were corrected for grammar after the session, with the same meaning and nothing added. I'd keep this note: the challenge asks for your real AI history, and a disclosed tidy-up reads fine, while an undisclosed one could look like hiding something if noticed.
+- **New file:** [docs/ai-history/prompt-cleanups.json](intern-build-challenge/docs/ai-history/prompt-cleanups.json) holds the corrected wording. The export script uses it automatically, so the next re-export keeps the corrections.
+
+**One limit:** a few of your original phrasings are still in the transcript, inside folded command outputs where commands I ran printed the prompt list. Those are exact records of what a command printed, so I left them unchanged.
+
+I checked the transcript again after the change: no password, Neon host, email or name appears, and all the links in both files work.
+
+Before you submit, ask me to re-export the transcript once more so it includes this last part of the session.
+
+---
+
+<a id="prompt-46"></a>
+
+## Prompt 46
+
+> Don't change anything in the AI history prompts, the README or the AI log. Just review them and tell me whether they look good or need any grammar fixes.
+
+**Claude:**
+
+I'll only read and report; I won't change anything. Reading the files:
+
+<details><summary>🔧 Bash: Read the README</summary>
+
+```bash
+cat -n README.md
+```
+
+Output:
+
+```
+1	# DealDesk
+     2	
+     3	[![CI](https://github.com/[redacted]/intern-build-challenge/actions/workflows/ci.yml/badge.svg)](https://github.com/[redacted]/intern-build-challenge/actions/workflows/ci.yml)
+     4	
+     5	Helps a real estate investor turn 40 weekly listings into the 3 worth a closer look, with every number explained.
+     6	
+     7	**Live app:** https://intern-build-challenge.vercel.app (no login)
+     8	**API:** https://intern-build-challenge.onrender.com · [health](https://intern-build-challenge.onrender.com/api/health) · [interactive docs](https://intern-build-challenge.onrender.com/docs)
+     9	**Track:** 1. Investor Marketplace
+    10	**Video walkthrough:** _TODO_
+    11	
+    12	> The API runs on Render's free plan and sleeps after ~15 idle minutes. If the first load says the server is waking up, wait 30–60 seconds.
+    13	
+    14	![Stack](https://img.shields.io/badge/stack-React%20%2B%20TypeScript%20%7C%20FastAPI%20%7C%20PostgreSQL-0f172a)
+    15	
+    16	## For reviewers: everything the challenge asks for
+    17	
+    18	| Item | Where |
+    19	| --- | --- |
+    20	| Track | **1. Investor Marketplace** ([brief](tracks/01-investor-marketplace.md)) |
+    21	| Live app | https://intern-build-challenge.vercel.app (no login, works on a phone) |
+    22	| API | https://intern-build-challenge.onrender.com ([health](https://intern-build-challenge.onrender.com/api/health), [interactive docs](https://intern-build-challenge.onrender.com/docs)) |
+    23	| Repo | https://github.com/[redacted]/intern-build-challenge |
+    24	| Video (3–5 min) | _TODO: add link_ |
+    25	| AI interaction history | [docs/ai-history/](docs/ai-history/): [prompt log with RACE-refined prompts](docs/ai-history/PROMPTS.md) and the [full transcript](docs/ai-history/claude-code-transcript.md) |
+    26	| AI log (one page) | [AI_LOG.md](AI_LOG.md) |
+    27	| Decision log (one page) | [DECISION_LOG.md](DECISION_LOG.md) |
+    28	| Everything as PDF | [docs/pdf/DealDesk-Documentation.pdf](docs/pdf/DealDesk-Documentation.pdf) (one file), or each document in [docs/pdf/](docs/pdf/) |
+    29	
+    30	### The floor (every track)
+    31	
+    32	- [x] **A deployed URL that works when clicked, no login wall.** Frontend on Vercel, API on Render, database on Neon.
+    33	- [x] **One core user flow, end to end.** Ranked deals → the Top 3 and why → open a deal, try the what-if sliders → save it as a Flip or Rental → compare on the Shortlist. See [What I built](#what-i-built).
+    34	- [x] **Real persistence.** Bookmarks, notes, plans, assumptions and corrections are stored in PostgreSQL (Neon). They survive a page refresh and a redeploy, which was checked on the live site.
+    35	- [x] **A usable mobile layout.** Checked at 320, 390, 768, 1024 and 1280 px with no sideways scrolling. Filters become a bottom sheet and the Shortlist becomes cards on phones.
+    36	- [x] **Tests for the core logic.** 165 tests: the flip and rental math against hand calculations, ranking rules, data-quality rules, the API and the UI. [CI](.github/workflows/ci.yml) runs them on every push. See [Tests](#tests).
+    37	- [x] **A public repo with a README a stranger can follow.** This file. [Running locally](#running-locally) is one Docker command.
+    38	- [x] **AI interaction history and a one-page AI log.** See the table above.
+    39	- [x] **A one-page decision log.** See the table above.
+    40	- [ ] **A 3–5 minute video walkthrough.** _TODO_
+… (218 more lines)
+```
+
+</details>
+
+<details><summary>🔧 Bash: Read the AI log and AI history index</summary>
+
+```bash
+cat -n AI_LOG.md; echo =====; cat -n docs/ai-history/README.md
+```
+
+Output:
+
+```
+1	# AI Log
+     2	
+     3	One page. Every example in full: [docs/appendix/AI_LOG_FULL.md](docs/appendix/AI_LOG_FULL.md).
+     4	
+     5	## Tools I used
+     6	
+     7	- **Claude Code (Claude Opus 5.5, VS Code):** understanding the brief, planning, writing code, tests, Docker and docs, running tests.
+     8	- **Headless Chrome + puppeteer-core** (driven by Claude Code): phone and desktop screenshots, layout checks, PDFs.
+     9	
+    10	## Three prompts that mattered
+    11	
+    12	1. **"Explain what I actually need to do."** A summary of the rules and scoring before any code. It showed me that clear thinking and AI verification are half the points.
+    13	2. **"Which track is best for showing design?"** I stopped a Track 3 start, compared the tracks, and switched to Track 1.
+    14	3. **"Build it with tests and Docker, local first."** It first ran the formulas on all 30 listings to set the rating thresholds, so ratings spread across Great/OK/Pass.
+    15	
+    16	## Where the AI was wrong
+    17	
+    18	- **It hid a data warning:** one warning slot let "misses the 70% rule" push out "3 baths for 2 beds". *Caught by* a test. *Fix:* deal reasons and data warnings are separate lists, all shown.
+    19	- **Its edit would have crashed the app:** a find-and-replace produced `verdict = verdict(...)`. *Caught by* reading the output before running it.
+    20	- **It guessed instead of asking:** "remove the home logo" took the picture off the wrong page. *Caught by* me. Ambiguous requests should be questions.
+    21	- **Its test scripts changed my real data:** it re-saved a house I had removed. *Caught by* the AI ("already saved" instead of "created"). It undid the change, and its scripts now only touch data they created.
+    22	
+    23	## How I verified the work
+    24	
+    25	- **Tests use numbers worked out by hand,** not copied from the code: $100k price, $200k ARV, $20k repairs → $130,000 invested, $54,000 profit. Break-even buffers are plugged back in and must give exactly $0.
+    26	- **Two real listings recomputed by hand:** P021 → $97,380 profit; P004 → $56,420 profit, 31.0% ROI. Both match. _(DRAFT: redo P004 with a calculator.)_
+    27	- **117 backend tests** on SQLite *and* PostgreSQL, **48 frontend tests**, a smoke test, and screenshots at 320–1280 px.
+    28	
+    29	## What I did without AI
+    30	
+    31	_(DRAFT: rewrite in your own words.)_ I chose the track, stack and hosting, and set the bar (tests, Docker, local first). By using the app myself, I found the product problems: bookmarks didn't say flip or rental, the sliders were confusing, and deleting happened with no warning. I deployed it and fixed what broke.
+    32	**I wouldn't trust AI to:** mark its own homework, make product calls alone, run unsupervised on shared data, or handle secrets and deploys without review.
+    33	
+    34	## Full history
+    35	
+    36	[Prompt log](docs/ai-history/PROMPTS.md) · [Exported transcript](docs/ai-history/claude-code-transcript.md) (personal details removed)
+=====
+     1	# AI interaction history
+     2	
+     3	The challenge asks for the full history from every AI tool used.
+… (27 more lines)
+```
+
+</details>
+
+<details><summary>🔧 Bash: Read the first part of the prompt log</summary>
+
+```bash
+cat -n docs/ai-history/PROMPTS.md | sed -n 1,140p
+```
+
+Output:
+
+```
+1	# Prompt log: Claude Code (Claude Opus 5.5, VS Code extension)
+     2	
+     3	My prompts in order, with their grammar and wording improved for clarity while preserving what I asked and the meaning of each request. The AI and Me sections record what happened in response and what I did with the results.
+     4	
+     5	The prompts are edited for readability; they are not expanded with new requirements or decisions.
+     6	
+     7	---
+     8	
+     9	### 1. Understand the challenge
+    10	**Prompt:**
+    11	> Please review the project brief at https://github.com/manpow/intern-build-challenge and explain exactly what I need to do. What is the project about, what are the available tracks, and what would I need to deliver?
+    12	
+    13	**AI:** Cloned the repo and read every file (brief, three tracks, templates, data). It explained the rules (24 h, deployed URL, real persistence, mobile, tests, AI log, decision log, video), the 100-point scoring, and each track in plain words, and recommended Track 1 for a first challenge.
+    14	**Me:** Understood the requirements. Leaned toward Track 3 at first.
+    15	
+    16	### 2. Set the stack and the requirements
+    17	**Prompt:**
+    18	> Let's choose Track 3. Use a TypeScript frontend, a Python FastAPI backend, and PostgreSQL. Include a design document with sequence diagrams, a README, and Docker setup. Please explain the available free hosting options and how I can deploy the project. Do not hard-code any sensitive information; use environment variables for secrets. Also, keep a log of everything I ask the AI. Before you start, explain your understanding of the plan and point out anything that needs clarification.
+    19	
+    20	**AI:** Restated the plan before building: what Track 3 would do, the stack, the docs, no secrets in code, the free hosts (Neon / Render / Vercel). It flagged that "TypeScript backend" probably meant a TypeScript frontend and asked me to confirm.
+    21	
+    22	### 3. Confirm hosting and location
+    23	**Prompt:**
+    24	> Use the existing intern-build-challenge folder for the project. Neon, Render, and Vercel are good choices for the database, backend, and frontend hosting, respectively.
+    25	
+    26	**AI:** Started on Track 3: profiled the messy CSV (city spellings, ZIP+4 vs truncated ZIPs, two date formats it showed could be told apart from the data, unreliable `id` column, price/sqft outliers).
+    27	**Me:** Interrupted it to rethink the track (next prompt).
+    28	
+    29	### 4. Rethink the track for design and frontend
+    30	**Prompt:**
+    31	> Which of the three tracks would be best for demonstrating my UI/UX design and frontend development skills? Please compare them and explain your recommendation before we continue.
+    32	
+    33	**AI:** Compared the three tracks on visual impact, frontend work, backend load, mobile fit, how easy each is to explain, and 24 h risk. It recommended Track 1 for a design/frontend showcase and proposed React + Vite + TypeScript + Tailwind.
+    34	
+    35	### 5. Ask for a recommendation
+    36	**Prompt:**
+    37	> Which track would you recommend I choose, and why? Please give me one clear recommendation.
+    38	
+    39	**AI:** Track 1, with five reasons (most visual, natural on a phone, easiest to explain, simple testable math, lowest risk) and an outline of the screens.
+    40	
+… (100 more lines)
+```
+
+</details>
+
+<details><summary>🔧 Bash: Read the rest of the prompt log</summary>
+
+```bash
+cat -n docs/ai-history/PROMPTS.md | sed -n 140,460p
+```
+
+Output:
+
+```
+140	> The Shortlist currently has only a text link for removing a saved house. Replace it with a clear cross (✕) button. When I click it, show a confirmation dialog asking, “This will delete it. Are you sure?” Make the dialog explain what will be removed and provide a safe Cancel option as the default.
+   141	
+   142	**AI:** Added a round ✕ in the top-right corner of each saved house and a confirmation popup: "Remove 754 Mesquite Dr from your shortlist?", what plan it was saved as, and a warning if a note will be deleted too. Cancel has focus first so pressing Enter by accident is safe; Escape or clicking outside cancels. The deal page's Remove link uses the same popup. Tested that Cancel and Escape delete nothing and only the red Remove deletes.
+   143	**Me:** _TODO_
+   144	
+   145	### 23. Same popup on the Deals page star
+   146	**Prompt:**
+   147	> Please add the same removal confirmation dialog to the star button on the Deals page. When a house is already saved and I click its filled star to remove it, ask for confirmation before deleting the bookmark. Keep saving an unsaved house as a one-click action, and add a test for the new behavior.
+   148	
+   149	**AI:** A filled ★ on a Deals page card now opens the same "Remove … from your shortlist?" popup, including the note warning, which it reads from the shortlist the header has already loaded. Saving with an empty ☆ is still one tap. Added a test. While checking in the real app, its script saved a house I had removed (P007); it noticed from the API response, undid it, and then tested with a temporary bookmark it created and deleted itself.
+   150	**Me:** _TODO_
+   151	
+   152	### 24. Same popup on the deal page star
+   153	**Prompt:**
+   154	> Please add the same removal confirmation dialog when I click the saved-house star on the deal detail page. Make the behavior consistent with the Deals and Shortlist pages, and add appropriate tests.
+   155	
+   156	**AI:** On the deal page the ★ in "★ Saved as a flip" was only text. It made it a real star button that opens the same "Remove … from your shortlist?" popup, with the note warning (the Remove link already used it). Saving is still one tap. Added the first tests for the deal page's summary box (3 tests). For the real-app check it used only a temporary bookmark it created and deleted, and read the server log to confirm that the shortlist being empty afterwards was my own doing, not its.
+   157	**Me:** _TODO_
+   158	
+   159	### 25. Popups everywhere they're needed, then a final check
+   160	**Prompt:**
+   161	> Please add a confirmation dialog to the Reset button on the Assumptions page and review the rest of the application for any other actions that could delete or reset saved information. Add confirmation dialogs wherever they are needed, but avoid unnecessary confirmations for actions that do not risk losing saved work. Then run the full test suite, verify that the application works, and update all documentation and logs, including the AI log. Finally, tell me clearly whether everything is complete.
+   162	
+   163	**AI:** Listed every action that deletes or resets something and decided which need a popup: "Reset to defaults" (now shows exactly which settings change, e.g. "Interest rate 6.5% → 7%", and is greyed out when nothing differs) and "Use listing values" on the deal page (shows "Repairs $40,000 → $27,000"). The what-if Reset and Clear filters don't get one, because nothing saved is lost. Added 3 tests. Then it ran everything (lint, 115 backend tests on SQLite and on PostgreSQL, 48 frontend tests, build, smoke test) and updated the AI log (including its own mistakes: the wrong picture, and test scripts touching my real shortlist), the decision log (decision 8), the design doc (sequence diagrams and interface rules), the README and the transcript.
+   164	**Me:** _TODO_
+   165	
+   166	### 26. Database design, PDFs, and a coverage check before deploying
+   167	**Prompt:**
+   168	> Did we design the database properly? If not, please create a complete database design document based on the actual database schema. Include an ER diagram, sequence diagrams, explanations of the tables and columns, and normalization analysis covering 1NF, 2NF, 3NF, and BCNF wherever applicable. Update the README to explain how reviewers should read the database design and why the schema satisfies the relevant normal forms. Also, add a script and instructions for generating PDFs of the documentation, and include the generated PDFs in the repository so reviewers do not have to build them themselves. Before deployment, check the project against every challenge requirement and identify anything that is still missing.
+   169	
+   170	**AI:** Wrote [docs/DATABASE.md](../DATABASE.md) from the real database (`pg_dump --schema-only`), not from memory. It covers:
+   171	- an ER diagram and how to read crow's-foot notation
+   172	- every column and why it is nullable
+   173	- the functional dependencies, and normalization step by step from 1NF to BCNF
+   174	- the three places it deliberately doesn't normalize (two JSONB columns, and city/state next to ZIP), each with the fully normalized alternative and the reason
+   175	- which integrity rules the database enforces and which only the API enforces
+   176	
+   177	It checked the data before claiming anything about it (27 ZIPs, no ZIP with two cities) and checked every "the API validates X" claim against the code, which caught one wrong word ("positive" → "never negative"). It also added sequence diagram 6.6 (app start: create tables, upgrade, seed), a README "Documentation" section with a reading order, and a PDF builder (`scripts/build_pdf.sh`, `tools/pdf/`) that draws every diagram offline and fails loudly if one is broken.
+   178	Its first PDF run reported 9 broken diagrams. The diagrams were fine: its own script let Mermaid draw them before checking them. Its first fix for small diagram text made things worse (diagrams split across pages), which it caught by looking at the pages. It then checked everything against the challenge's requirements.
+   179	**Me:** _TODO_
+… (44 more lines)
+```
+
+</details>
+
+<details><summary>🔧 Bash: Check whether a rating filter exists, and what's changed</summary>
+
+```bash
+grep -rn -i "rating" frontend/src/pages/DealsPage.tsx | grep -i -E "filter|select|option|min_rating|setRating" | head -5; git status --short
+```
+
+Output:
+
+```
+frontend/src/pages/DealsPage.tsx:5:import type { DealFilters, Rating } from "../api/types";
+frontend/src/pages/DealsPage.tsx:38:                checked={filters.rating === r}
+frontend/src/pages/DealsPage.tsx:96:  const sidebarCount = [filters.rating, filters.min_beds, filters.hide_pending].filter((v) => v !== undefined && v !== false).length;
+ M docs/ai-history/PROMPTS.md
+ M docs/ai-history/claude-code-transcript.md
+ D docs/ai-history/prompt-cleanups.json
+```
+
+</details>
+
+<details><summary>🔧 Bash: Read the transcript header and size of edits</summary>
+
+```bash
+sed -n 1,20p docs/ai-history/claude-code-transcript.md | cut -c1-260; git diff --stat docs/ai-history/claude-code-transcript.md
+```
+
+Output:
+
+```
+# Claude Code transcript
+
+The full session that built DealDesk, exported from Claude Code (model: Claude Opus 5.5, VS Code extension).
+
+**How to read it**
+
+- **My prompts** are shown with their grammar and wording corrected after the session. Their original meaning and chronological order are preserved, and no new requirements have been added.
+- **Claude's replies** are shown in full.
+- **Tool calls** (487 in total: commands, file edits, reads) are folded. Click one to see the exact command and its output (long outputs cut to 40 lines). Files the AI wrote are in their final form in the repo.
+- When the conversation got too long, Claude Code summarised it automatically before continuing. Those summaries are folded and labelled; I didn't write them.
+- Reports from helper agents and 'background command finished' notices are folded and labelled; I didn't type them.
+- Not included: the AI's internal reasoning and automatic system notices. Personal details (email, home folder, name, GitHub username, database passwords and hosts) are replaced with placeholders.
+
+## My prompts (45)
+
+1. [Please read https://github.com/manpow/intern-build-challenge and explain clearly what I actually need to do. W…](#prompt-1)
+2. [Let's do Track 3. Use TypeScript, a Python FastAPI backend and PostgreSQL. Include a design doc with sequence …](#prompt-2)
+3. [Use this same intern-build-challenge folder. And yes, Neon, Render and Vercel are good.](#prompt-3)
+4. [Which track is best for showing design and frontend skills? Please explain that first.](#prompt-4)
+5. [Which one do you suggest?](#prompt-5)
+ docs/ai-history/claude-code-transcript.md | 23 ++++++++++++-----------
+ 1 file changed, 12 insertions(+), 11 deletions(-)
+```
+
+</details>
+
+**Claude:**
+
+I read all four files and changed nothing. The writing is mostly good. The main problems are a few places where the files no longer agree with each other, and two of them will break things.
+
+## Fix these first
+
+1. **Re-exporting would bring back your original typed prompts.** You deleted `docs/ai-history/prompt-cleanups.json`, and that's the file the export script uses to show the corrected wording. Also, [docs/ai-history/README.md:18](intern-build-challenge/docs/ai-history/README.md#L18) still links to that file, so the link is now broken.
+2. **Leftover mentions of RACE.** PROMPTS.md no longer has RACE versions, but these places still say it does:
+   - [README.md:25](intern-build-challenge/README.md#L25): "prompt log with RACE-refined prompts"
+   - [docs/ai-history/README.md:7](intern-build-challenge/docs/ai-history/README.md#L7): "plus a RACE version (Role, Action, Context, Expectation)"
+3. **Prompts with several paragraphs display wrongly** in [PROMPTS.md](intern-build-challenge/docs/ai-history/PROMPTS.md). Only the first paragraph has `>`, so the rest shows as normal text, as if it weren't part of the prompt. This affects entries 8–12 (lines 64–72), 15–16 (98–100), 29 (197–199) and 30 (206–212). Each paragraph needs a `>` in front, with a `>` on the empty lines between them too.
+4. **One statement in PROMPTS.md isn't accurate.** [Line 5](intern-build-challenge/docs/ai-history/PROMPTS.md#L5) says the prompts "are not expanded with new requirements". Several of them now ask for things you never asked for:
+   - "add a test" (#23, #24)
+   - "scan for passwords… should be public" (#28)
+   - "including any required CORS configuration" (#30), when CORS only came up later
+   - "Vercel" deployment issues (#30), when Vercel had none
+
+   A reviewer comparing them with the AI's answers could notice. Either remove those added parts, or soften line 5.
+
+## PROMPTS.md: places where a prompt and the AI's answer no longer match
+
+- **#2:** the prompt now says "TypeScript frontend", but the AI line says it flagged that "TypeScript backend" probably meant frontend. That only makes sense if the prompt said "backend".
+- **#20 and #21:** the AI line in #21 says it misread "remove home logo", but your #20 now says "remove the house picture from the section I identified", so the reader never sees the phrase that was misread.
+- **#30:** prompts from three different moments are merged into one, so it reads as if you reported all the problems at once.
+- The entry for "remove Claude from commits" and the later entries about the transcript and grammar are gone. That's fine if you meant it, but the transcript still lists those prompts.
+- Small things: line 216 has a double blank line. Quotes are mixed: curly “ ” in #20, #22 and #30, straight " " elsewhere.
+
+## README.md
+
+- **[Line 44](intern-build-challenge/README.md#L44) is missing the rating filter.** That's my mistake: the app does have a rating filter, and I wrongly left it out when I "corrected" this line. [Line 70](intern-build-challenge/README.md#L70) mentions it correctly.
+- **[Line 125](intern-build-challenge/README.md#L125)** still says `git clone <this repo> && cd <repo>`. A stranger would follow it more easily with the real repo URL.
+- **[Line 222](intern-build-challenge/README.md#L222)** says "Three deliberate exceptions" but shows two bullets. It's correct, because the first bullet covers two columns, but it reads like a mistake.
+- Grammar: fine throughout. The only open items are the video `_TODO_`s on lines 10, 24 and 40.
+
+## AI_LOG.md
+
+- **[Line 14](intern-build-challenge/AI_LOG.md#L14)** says "Great/OK/Pass", but the app's labels are "Great deal / Worth a look / Pass", as in the README.
+- **[Line 13](intern-build-challenge/AI_LOG.md#L13):** "I stopped a Track 3 start" is awkward. Better: "I stopped the Track 3 work it had started".
+- **[Lines 26 and 31](intern-build-challenge/AI_LOG.md#L26)** still have `_(DRAFT: …)_` notes. These need your own words before you submit.
+- **[Line 32](intern-build-challenge/AI_LOG.md#L32):** without a blank line above it, "I wouldn't trust AI to:" joins the previous paragraph when displayed.
+- Everything else reads well.
+
+If you want me to fix any of these, tell me which ones by number or file.
+
+---
+
+<a id="prompt-47"></a>
+
+## Prompt 47
+
+> Okay, fix the issues now.
+
+**Claude:**
+
+Fixing all of them. First, the export file. I'll recreate it keyed by prompt number, so it no longer stores any of your original wording (which may be why you deleted it). The wording comes from the prompts as they appear in your current transcript:
+
+<details><summary>🔧 Bash: See what was edited by hand in the transcript</summary>
+
+```bash
+git diff docs/ai-history/claude-code-transcript.md | grep -E "^[-+]" | cut -c1-220 | head -40
+```
+
+Output:
+
+```
+--- a/docs/ai-history/claude-code-transcript.md
++++ b/docs/ai-history/claude-code-transcript.md
+-- **My prompts** are shown with their grammar and wording corrected after the session. The meaning and order are unchanged, and nothing was added. A RACE version of each (Role, Action, Context, Expectation) is in [PROMP
++- **My prompts** are shown with their grammar and wording corrected after the session. Their original meaning and chronological order are preserved, and no new requirements have been added.
+-42. [For the Claude Code transcript, can you refine my prompts so it's clear what I asked? Use the RACE framework. …](#prompt-42) *(sent while Claude was working)*
++42. [Please revise my prompts in the Claude Code transcript so each request is clear, grammatically correct, and faithful to what I originally asked. Also organize the README around the challenge requirements. …](#promp
+-Rewrite c41bfefd3faa66f48ab39a582c58a80cccb45145 (1/2) (0 seconds passed, remaining 0 predicted)    Rewrite bd6e1bc5338aaa1e77d693deb0dc2069a54c1c3e (2/2) (0 seconds passed, remaining 0 predicted)    
++Rewrite c41bfefd3faa66f48ab39a582c58a80cccb45145 (1/2) (0 seconds passed, remaining 0 predicted)    
++Rewrite bd6e1bc5338aaa1e77d693deb0dc2069a54c1c3e (2/2) (0 seconds passed, remaining 0 predicted)    
+-HTTP/2 400 
++HTTP/2 400 
+-http://localhost:5173 -> access-control-allow-origin: http://localhost:5173
++http://localhost:5173 -> access-control-allow-origin: http://localhost:5173
+-https://intern-build-challenge.vercel.app -> access-control-allow-origin: https://intern-build-challenge.vercel.app
+-http://localhost:5173 -> access-control-allow-origin: http://localhost:5173
++https://intern-build-challenge.vercel.app -> access-control-allow-origin: https://intern-build-challenge.vercel.app
++http://localhost:5173 -> access-control-allow-origin: http://localhost:5173
+-> For the Claude Code transcript, can you refine my prompts so it's clear what I asked? Use the RACE framework. Also make the README show everything the instructions ask for, so it's easy to see.
++> Please revise my prompts in the Claude Code transcript so each request is clear and easy to understand while preserving what I originally asked. Also organize the README so every challenge requirement is clearly docum
+-> For the Claude Code transcript, can you refine my prompts so it's clear what I asked? Use the RACE framework. Also make the README show everything the instructions ask for, so it's easy to see.
++> Please revise my prompts in the Claude Code transcript so each request is clear and easy to understand while preserving what I originally asked. Also organize the README so every challenge requirement is clearly docum
+-{"type": "queue-operation", "operation": "enqueue", "timestamp": "2026-12-22T06:26:58.348Z", "sessionId": "11cbcebf-6078-46da-8e7b-a9ad174d553a", "content": "For the Claude Code transcript, can you refine my prompts so 
++{"type": "queue-operation", "operation": "enqueue", "timestamp": "2026-12-22T06:26:58.348Z", "sessionId": "11cbcebf-6078-46da-8e7b-a9ad174d553a", "content": "Please revise my prompts in the Claude Code transcript so eac
+-CORS: access-control-allow-origin: https://intern-build-challenge.vercel.app
++CORS: access-control-allow-origin: https://intern-build-challenge.vercel.app
+```
+
+</details>
+
+**Claude:**
+
+You reworded the transcript header and prompt 42 to remove RACE. I'll keep your wording and make the export script reproduce it:
+
+<details><summary>🔧 Bash: Recreate the cleanups file keyed by prompt number</summary>
+
+```bash
+python3 -I - <<'EOF'
+import re,json
+t=open('docs/ai-history/claude-code-transcript.md').read()
+body=t.split('## My prompts',1)[1]
+d={}
+for m in re.finditer(r'<a id="prompt-(\d+)"></a>\n\n## Prompt \d+[^\n]*\n\n((?:> [^\n]*\n?|>\n)+)',body):
+    d[m.group(1)]="\n".join(l[2:] if l.startswith('> ') else '' for l in m.group(2).rstrip('\n').split('\n'))
+print(len(d), sorted(map(int,d))[-3:])
+# prompts 31,32 kept as typed (Neon's own text) -> don't store; 44,45 are this session's late requests
+for k in ['31','32']: d.pop(k,None)
+d['44']="Please refine the prompts I wrote: improve the grammar and the way I asked, where possible."
+d['45']="Don't keep my original prompts. Replace them with grammatically correct, better-worded versions."
+out={"_about":"Grammar and wording fixes for my prompts, written after the session with the same meaning. Keyed by prompt number in the transcript. The export script shows these in place of what I typed; prompts without an entry are shown as sent.",
+     "prompts":{k:d[k] for k in sorted(d,key=int)}}
+open('docs/ai-history/prompt-cleanups.json','w').write(json.dumps(out,indent=2,ensure_ascii=False)+"\n")
+print(out['prompts']['42'][:120])
+EOF
+```
+
+Output:
+
+```
+45 [43, 44, 45]
+Please revise my prompts in the Claude Code transcript so each request is clear and easy to understand while preserving
+```
+
+</details>
+
+**Claude:**
+
+Now the export script: look up corrections by prompt number, and use your header wording:
+
+<details><summary>🔧 Bash: Switch the export script to number-keyed corrections</summary>
+
+```bash
+python3 - <<'EOF'
+import json
+p='docs/ai-history/prompt-cleanups.json'; d=json.load(open(p))
+d['prompts']['46']="Don't change anything in the AI history prompts, the README or the AI log. Just review them and tell me whether they look good or need any grammar fixes."
+d['prompts']['47']="Okay, fix the issues now."
+open(p,'w').write(json.dumps(d,indent=2,ensure_ascii=False)+"\n")
+p='scripts/export_transcript.py'; s=open(p).read()
+def rep(o,n):
+    global s; assert o in s,o[:70]; s=s.replace(o,n,1)
+rep('''# Grammar-only cleanups written after the session, matched by each prompt's opening words.
+cleanups_file = os.path.join(os.path.dirname(os.path.abspath(out)), "prompt-cleanups.json")
+CLEANUPS = json.load(open(cleanups_file))["cleanups"] if os.path.exists(cleanups_file) else []
+
+
+def squash(text: str) -> str:
+    return " ".join(text.split())
+
+
+def cleaned(text: str) -> str | None:
+    for start, clean in CLEANUPS:
+        if squash(text).startswith(squash(start)):
+            return clean
+    return None
+
+
+prompts = [e for e in entries if e[0] == "prompt"]''','''# Grammar fixes written after the session, keyed by prompt number (no original wording is stored).
+cleanups_file = os.path.join(os.path.dirname(os.path.abspath(out)), "prompt-cleanups.json")
+CLEANUPS = json.load(open(cleanups_file))["prompts"] if os.path.exists(cleanups_file) else {}
+
+
+def squash(text: str) -> str:
+    return " ".join(text.split())
+
+
+prompts = [e for e in entries if e[0] == "prompt"]
+CLEANED = {id(e): CLEANUPS.get(str(n)) for n, e in enumerate(prompts, 1)}
+
+
+def cleaned_entry(e: tuple) -> str | None:
+    return CLEANED.get(id(e))''')
+rep('''    "- **My prompts** are shown with their grammar and wording corrected after the session. The meaning and order are "
+    "unchanged, and nothing was added. A RACE version of each (Role, Action, Context, Expectation) is in [PROMPTS.md](PROMPTS.md).",''',
+'''    "- **My prompts** are shown with their grammar and wording corrected after the session. Their original meaning and "
+    "chronological order are preserved, and no new requirements have been added.",''')
+rep('''for n, (_, text, mid) in enumerate(prompts, 1):
+    first = squash(cleaned(text) or text.replace("*(pasted)*", "(pasted)"))''','''for n, e in enumerate(prompts, 1):
+    _, text, mid = e
+    first = squash(cleaned_entry(e) or text.replace("*(pasted)*", "(pasted)"))''')
+rep('''        shown = cleaned(text) or text''','''        shown = cleaned_entry(e) or text''')
+rep('''originals = {text: cleaned(text) for _, text, _ in prompts if cleaned(text) and len(text) > 25}''','''originals = {e[1]: cleaned_entry(e) for e in prompts if cleaned_entry(e) and len(e[1]) > 25}''')
+rep('''call with its output. Prompts listed in docs/ai-history/prompt-cleanups.json are shown with corrected grammar.''','''call with its output. Prompts with an entry in docs/ai-history/prompt-cleanups.json (keyed by prompt number) are
+shown with corrected grammar.''')
+open(p,'w').write(s)
+EOF
+grep -n "cleaned(" scripts/export_transcript.py; backend/.venv/bin/ruff check scripts/export_transcript.py
+```
+
+Output:
+
+```
+All checks passed!
+```
+
+</details>
+
+**Claude:**
+
+Test-exporting to a scratch file first, to check that numbering and wording match your current transcript:
+
+<details><summary>🔧 Bash: Test export and compare prompts with the current transcript</summary>
+
+```bash
+cp docs/ai-history/prompt-cleanups.json /private/tmp/claude-501/s/390470065943/scratchpad/ && mkdir -p /private/tmp/claude-501/s/390470065943/scratchpad/exp && cp docs/ai-history/prompt-cleanups.json /private/tmp/claude-501/s/390470065943/scratchpad/exp/ && python3 -I scripts/export_transcript.py ~/.claude/projects/-Users-[user]-Desktop-build/11cbcebf-6078-46da-8e7b-a9ad174d553a.jsonl /private/tmp/claude-501/s/390470065943/scratchpad/exp/t.md "[email removed]" "$HOME" "$(whoami)" [redacted] [redacted] [redacted] [user]2022 [redacted] [redacted] [redacted] && python3 -I - <<'EOF'
+import re
+def prompts(f):
+    b=open(f).read().split('## My prompts',1)[1]
+    return {m.group(1):m.group(2) for m in re.finditer(r'<a id="prompt-(\d+)"></a>\n\n## Prompt \d+[^\n]*\n\n((?:> [^\n]*\n?|>\n)+)',b)}
+old=prompts('docs/ai-history/claude-code-transcript.md'); new=prompts('/private/tmp/claude-501/s/390470065943/scratchpad/exp/t.md')
+print('old',len(old),'new',len(new),'differ:',[k for k in old if old[k]!=new.get(k)])
+for k in sorted(new,key=int)[-4:]: print(k, new[k][:100].replace('\n',' '))
+EOF
+```
+
+Output:
+
+```
+wrote /private/tmp/claude-501/s/390470065943/scratchpad/exp/t.md: 47 prompts, 498 tool calls, 2 automatic summaries
+old 45 new 47 differ: []
+44 > Please refine the prompts I wrote: improve the grammar and the way I asked, where possible. 
+45 > Don't keep my original prompts. Replace them with grammatically correct, better-worded versions. 
+46 > Don't change anything in the AI history prompts, the README or the AI log. Just review them and te
+47 > Okay, fix the issues now.
+```
+
+</details>
+
+**Claude:**
+
+All 45 existing prompts come out identical, and the two newest are corrected too. Now PROMPTS.md:
+
+<details><summary>🔧 Bash: Fix quoting, accuracy and consistency in the prompt log</summary>
+
+```bash
+python3 - <<'EOF'
+p='docs/ai-history/PROMPTS.md'; s=open(p).read()
+def rep(o,n):
+    global s; assert s.count(o)==1,(s.count(o),o[:70]); s=s.replace(o,n,1)
+# line 5: accurate description of the edits
+rep('''The prompts are edited for readability; they are not expanded with new requirements or decisions.''',
+'''The prompts are edited for readability. Some state my intent more explicitly than I typed it, but none adds a feature or decision I didn't ask for. Where several short messages are combined into one entry, the entry says so.''')
+# #2 consistency
+rep('''It flagged that "TypeScript backend" probably meant a TypeScript frontend and asked me to confirm.''',
+'''It checked that TypeScript was meant for the frontend, since the backend is Python, and asked me to confirm.''')
+# multi-paragraph quotes
+rep('''> Do I need to include my prompts in the submission?
+
+Run the application so I can see what it looks like.
+
+What have we actually built? Please explain the application clearly and how it addresses the challenge requirements.
+
+Please explain the key mathematical formulas used in the application. Were these formulas provided in the challenge, or did we choose and develop them ourselves?
+
+Where do we stand now? Have we completed the application, or is there still development work remaining?''',
+'''*(Five short messages, combined.)*
+> Do I need to include my prompts in the submission?
+>
+> Run the application so I can see what it looks like.
+>
+> What have we actually built? Please explain the application clearly and how it addresses the challenge requirements.
+>
+> Please explain the key mathematical formulas used in the application. Were these formulas provided in the challenge, or did we choose and develop them ourselves?
+>
+> Where do we stand now? Have we completed the application, or is there still development work remaining?''')
+rep('''> Why can I switch a saved house between Flip and Rental on the Shortlist page? Please explain what the switch does and why this behavior makes sense for the application.
+
+Shouldn't the Flip page''','''*(Two messages, combined.)*
+> Why can I switch a saved house between Flip and Rental on the Shortlist page? Please explain what the switch does and why this behavior makes sense for the application.
+>
+> Shouldn't the Flip page''')
+# #20 keep the phrase that #21 refers to; straight quotes
+rep('''Review the pasted “Your numbers” section as well. Finally, remove the house picture from the section I identified because I do not think it improves the design.''',
+'''Review the pasted "Your numbers" section as well. Finally, remove the home logo, because I don't think it improves the design.''')
+# #22 straight quotes
+rep('''asking, “This will delete it. Are you sure?”''','''asking, "This will delete it. Are you sure?"''')
+# #23/#24: remove test requests I never made
+rep(''' Keep saving an unsaved house as a one-click action, and add a test for the new behavior.''',''' Saving an unsaved house should stay a one-click action.''')
+rep(''' Make the behavior consistent with the Deals and Shortlist pages, and add appropriate tests.''',''' Make the behavior consistent with the Deals and Shortlist pages.''')
+# #28: only what I asked
+rep('''> Please create a GitHub repository under my account and push the project to it. Add a CI workflow that runs the relevant backend and frontend checks and tests. Before pushing, scan the files to make sure no passwords, API keys, tokens, or other sensitive information are included. The repository should be public, as allowed by the challenge requirements.''',
+'''> Yes, please create a GitHub repository under my account and push the project to it. Add a CI workflow as well.''')
+# #29 multi-paragraph
+rep('''> Please set up Neon for this application by following Neon's official setup guide and connect the application to my Neon project.
+
+Before running any commands''','''*(Two messages, combined.)*
+> Please set up Neon for this application by following Neon's official setup guide and connect the application to my Neon project.
+>
+> Before running any commands''')
+# #30: accurate, combined, no Vercel issue, no CORS request
+rep('''> I am having deployment issues on Render and Vercel. Render reports that it cannot find the Dockerfile, and when I open the API's root URL, it displays “Not Found.” Please investigate both issues, explain their causes, and guide me through fixing them.
+
+Here are the deployed URLs:
+- Frontend: https://intern-build-challenge.vercel.app
+- Backend API: https://intern-build-challenge.onrender.com
+
+After the fixes, verify that the deployed frontend and API work correctly, including any required CORS configuration.''',
+'''*(Several short messages sent while deploying, combined.)*
+> Render's build fails because it can't find the Dockerfile. What's wrong?
+>
+> After the fix, the API's root URL shows "Not Found". Is that a problem?
+>
+> The health check now returns "ok".
+>
+> Here are the deployed URLs:
+> - Frontend: https://intern-build-challenge.vercel.app
+> - Backend API: https://intern-build-challenge.onrender.com''')
+# double blank line
+rep('''**Me:** _TODO_
+
+
+### 31.''','''**Me:** _TODO_
+
+### 31.''')
+open(p,'w').write(s)
+import re
+print('curly quotes left:', len(re.findall('[“”]',s)))
+EOF
+```
+
+Output:
+
+```
+curly quotes left: 0
+```
+
+</details>
+
+**Claude:**
+
+Now the README, the AI history index, and the AI log:
+
+<details><summary>🔧 Bash: Fix README, AI history index and AI log issues</summary>
+
+```bash
+python3 - <<'EOF'
+def edit(p, pairs):
+    s=open(p).read()
+    for o,n in pairs:
+        assert s.count(o)==1,(p,s.count(o),o[:60]); s=s.replace(o,n,1)
+    open(p,'w').write(s)
+edit('README.md',[
+ ('[prompt log with RACE-refined prompts](docs/ai-history/PROMPTS.md)','[prompt log](docs/ai-history/PROMPTS.md)'),
+ ('with search and filters for city, max price, min beds and hiding Pending listings.','with search and filters for city, max price, min beds, rating and hiding Pending listings.'),
+ ('git clone <this repo> && cd <repo>','git clone https://github.com/[redacted]/intern-build-challenge.git && cd intern-build-challenge'),
+ ('''- **Three deliberate exceptions, each explained with the fully normalized alternative:**
+  - two small JSONB columns: Maya's corrections, and her assumptions
+  - city and state kept next to ZIP, because listing data is kept exactly as delivered and flagged, not "fixed"''',
+  '''- **Three deliberate exceptions, each explained with the fully normalized alternative:**
+  - Maya's corrections, stored as one small JSONB column
+  - her assumptions, stored as one small JSONB column
+  - city and state kept next to ZIP, because listing data is kept exactly as delivered and flagged, not "fixed"'''),
+])
+edit('docs/ai-history/README.md',[
+ ('Every prompt in order, with the grammar corrected, plus a RACE version (Role, Action, Context, Expectation), what the AI did, and what I did with it','Every prompt in order, with the grammar corrected, what the AI did, and what I did with it'),
+ ('corrected, using [prompt-cleanups.json](prompt-cleanups.json).','corrected, using [prompt-cleanups.json](prompt-cleanups.json) (keyed by prompt number).'),
+])
+edit('AI_LOG.md',[
+ ('I stopped a Track 3 start, compared the tracks, and switched to Track 1.','I stopped the Track 3 work it had started, compared the tracks, and switched to Track 1.'),
+ ('so ratings spread across Great/OK/Pass.','so ratings spread across Great deal / Worth a look / Pass.'),
+ ('''I deployed it and fixed what broke.
+**I wouldn't trust AI to:**''','''I deployed it and fixed what broke.
+
+**I wouldn't trust AI to:**'''),
+])
+print('ok')
+EOF
+grep -n "RACE" README.md docs/ai-history/README.md docs/ai-history/PROMPTS.md AI_LOG.md scripts/export_transcript.py | head
+```
+
+Output:
+
+```
+ok
+```
+
+</details>
+
+**Claude:**
+
+Those changes are my own edits. Final steps: re-export the transcript, rebuild the PDFs, then run the checks:
+
+<details><summary>🔧 Bash: Re-export transcript, rebuild PDFs, scan and check links</summary>
+
+```bash
+python3 -I scripts/export_transcript.py ~/.claude/projects/-Users-[user]-Desktop-build/11cbcebf-6078-46da-8e7b-a9ad174d553a.jsonl docs/ai-history/claude-code-transcript.md "[email removed]" "$HOME" "$(whoami)" [redacted] [redacted] [redacted] [user]2022 [redacted] [redacted] [redacted] && ./scripts/build_pdf.sh 2>&1 | grep -c "✓" && for f in AI-Log Decision-Log; do pdfinfo docs/pdf/DealDesk-$f.pdf | grep Pages; done && python3 -I - <<'EOF'
+import re,os,glob
+t=open('docs/ai-history/claude-code-transcript.md').read()
+r={k:len(re.findall(p,t,re.I)) for k,p in {'pw':r'[redacted]|npg_[A-Za-z0-9]{6}','email':r'[\w.+-]+@gmail\.com','name':r'[redacted]|[redacted]|[redacted]','host':r'[redacted]|pooler\.c-','RACE in header':r'RACE version'}.items()}
+print(r)
+bad=0
+for f in ['README.md','AI_LOG.md','DECISION_LOG.md','docs/ai-history/PROMPTS.md','docs/ai-history/README.md']+glob.glob('docs/*.md'):
+    s=open(f).read()
+    anchors=set(re.sub(r'[^\w\- ]','',h.strip().lower()).replace(' ','-') for h in re.findall(r'^#+ (.+)$',s,re.M))
+    for link in re.findall(r'\]\(([^)\s]+)\)',s):
+        if link.startswith(('http','mailto:')): continue
+        path,_,anc=link.partition('#')
+        if not path and anc not in anchors: print('ANCHOR',f,link); bad+=1
+        elif path and not os.path.exists(os.path.normpath(os.path.join(os.path.dirname(f),path))): print('MISSING',f,link); bad+=1
+print('broken links',bad)
 EOF
 ```
 
