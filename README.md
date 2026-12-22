@@ -1,81 +1,203 @@
-# Build Challenge: Software Development Interns
+# DealDesk
 
-We are hiring software development interns.
+Helps a real estate investor turn 40 weekly listings into the 3 worth a closer look, with every number explained.
 
-This is not a coding test. There is no single right answer. We want to see three things:
+**Live URL:** _TODO: add after deploying (Vercel)_
+**API:** _TODO: add after deploying (Render)_ · `/docs` for interactive API docs
+**Track:** 1. Investor Marketplace
+**Video walkthrough:** _TODO_
 
-1. How creatively you use AI.
-2. How independently you can ship and host a working product.
-3. How well you grasp a real-world concept and turn it into software.
+![Stack](https://img.shields.io/badge/stack-React%20%2B%20TypeScript%20%7C%20FastAPI%20%7C%20PostgreSQL-0f172a)
 
-Use any AI tools you want. Use any stack you want. Host it anywhere you want.
+## The problem
 
-Show your work.
+Maya buys houses to flip and to rent. Each week about 40 listings arrive, and she has 10 minutes to decide which 3 deserve a real look. In a spreadsheet the good deals get buried, and a single score with no explanation isn't something she can act on. Flips and rentals are also judged by different numbers.
 
-## Pick one track
+## What I built
 
-| Track | The problem in one line |
-| --- | --- |
-| [1. Investor Marketplace](tracks/01-investor-marketplace.md) | An investor gets 40 listings a week and has 10 minutes to pick the 3 worth a closer look. |
-| [2. Agent Deal Pipeline](tracks/02-agent-pipeline.md) | An agent is juggling 30 live deals in spreadsheets and sticky notes, and deals are slipping. |
-| [3. Messy Property Data](tracks/03-messy-property-data.md) | Property data arrives from five sources, and nobody trusts it. |
+1. **Open the app.** "Look at these first" shows the Top 3 for her strategy (**Flip** or **Rental** toggle, remembered on her device). Each card shows a rating (*Great deal / Worth a look / Pass / Check data*), the headline number and the reasons. Pending listings (already under contract) and listings with broken data are never in the Top 3.
+2. **Narrow down** with search, city, max price, beds, rating and "hide pending". The list loads 12 at a time with **Load more** (cursor pagination, so nothing repeats or goes missing even if the ranking changes while she scrolls).
+3. **Tap a listing.** She sees both verdicts (flip and rental) with plain-language reasons, then **every number with its formula**, data warnings ("4 beds in 872 sqft, verify"), and a sensitivity grid.
+4. **Stress-test.** Sliders move repairs, value after repair and rent up or down from the listing's estimate. Each one shows the resulting dollar amount and says in words whether the change hurts or helps ("20% more than estimated"). Every number updates from the same tested backend math.
+5. **Correct the listing.** "Your numbers" overrides ARV, repairs, rent, sqft, beds or baths. The original value is kept and shown.
+6. **Save** with ☆. The bookmark remembers **the plan she saved it for**: the Flip or Rental view she was in. Cards show "Saved · Rental". The **Shortlist** has a **Flips** tab and a **Rentals** tab. Each shows only its own houses and only the rows that matter for that plan (no cash-on-cash on the Flips tab), compares houses side by side (one card per house on phones), marks the best value in each row and names the "Best so far". One link moves a house to the other plan. Notes are supported. Removing a house always asks first ("Your note will be deleted too"), on every page.
+7. **Assumptions** (the page explains them with a worked example): closing costs, holding months, vacancy, interest rate, and her own "buy box" thresholds. Saving re-scores everything.
 
-Pick the one that interests you most. Tell us which one you picked in your submission.
+Everything (shortlist, notes, overrides, assumptions) is stored in PostgreSQL and survives refreshes and redeploys.
 
-## The rules
+## Key decisions
 
-- **Time:** 24 hours from when you start. Pick your own start day within 7 days of receiving this challenge. Expected effort is 4 to 6 focused hours. More hours do not earn more points. Better judgment does.
-- **AI:** Encouraged. Any model, any harness, any number of tools. You must share your AI interaction history. See submission requirements below.
-- **Stack and hosting:** Your choice. Any language, framework, database, and host. A deployed, working URL is required. "Run it locally" does not count.
-- **Data:** Use the seed data in [`data/`](data/), generate your own, or both. All data here is synthetic. Do not use real personal data.
-- **Originality:** Build it during your 24 hours. Libraries, templates, and AI-generated code are fine. Submitting a pre-built project is not.
-- **Ownership:** This is an evaluation exercise, not production work. You keep your code. You may put it in your portfolio.
+Full reasoning is in the [decision log](DECISION_LOG.md). The top three:
 
-## The floor
+1. **No hidden score.** Ratings are plain threshold checks against Maya's editable buy box, and the ranking is one visible number per strategy (net profit for flips, cash-on-cash for rentals). Each card says why.
+2. **Flip and rental are separate lenses** with different math and different "best" deals. P007 is a top-3 flip but a *Pass* as a rental.
+3. **The math lives only in the backend**, as pure, unit-tested functions. Even the what-if sliders call the API, so the UI can never show an untested number.
 
-Every submission, every track, must have:
+## Architecture
 
-- [ ] A deployed URL that works when we click it. No login wall unless you give us a demo account.
-- [ ] One core user flow that works end to end.
-- [ ] Real persistence. Data survives a page refresh and a redeploy. Hardcoded screens do not count.
-- [ ] A usable mobile layout.
-- [ ] Tests for your core logic. The math, the workflow rules, or the data rules, depending on your track.
-- [ ] A public or shared repo with a README a stranger can follow.
-- [ ] Your AI interaction history and a one-page AI log.
-- [ ] A one-page decision log.
-- [ ] A 3 to 5 minute video walkthrough.
+| Part | Tech | Hosted on | Monthly cost |
+| --- | --- | --- | --- |
+| Frontend | React 19, TypeScript, Vite, Tailwind CSS v4, TanStack Query, React Router | Vercel (Hobby) | $0 |
+| Backend | Python 3.12, FastAPI, SQLAlchemy 2, Pydantic v2 | Render (free web service, Docker) | $0 |
+| Database | PostgreSQL 16 | Neon (free) | $0 |
 
-Everything above the floor is up to you. That is where you stand out.
+```
+Browser ──► Vercel (static SPA) ──VITE_API_URL──► Render (FastAPI) ──DATABASE_URL──► Neon (Postgres)
+```
 
-## What we are looking for
+Design doc with formulas and **sequence diagrams**: [docs/DESIGN.md](docs/DESIGN.md). Database design: [docs/DATABASE.md](docs/DATABASE.md).
 
-We score 100 points:
+```
+backend/
+  app/finance.py        pure deal math (flip + rental)
+  app/scoring.py        ratings, reasons, ranking rules
+  app/data_quality.py   blocking vs warning checks
+  app/explain.py        formula breakdowns shown in the UI
+  app/deals.py          service layer (DB + rules → responses)
+  app/routers/          HTTP endpoints
+  tests/unit/           math, rules, validation
+  tests/integration/    real API + real database
+frontend/
+  src/pages/            Deals, Deal detail, Shortlist, Assumptions
+  src/components/       cards, badges, what-if, formula tables
+  src/**/*.test.ts(x)   unit + component tests
+docker-compose.yml      Postgres + API + nginx-served frontend
+```
 
-- **Concept grasp, 25.** You understand the user and the problem. Your logic is correct. Your assumptions are stated plainly.
-- **AI creativity and verification, 25.** AI did more than write code. You iterated. You caught mistakes instead of shipping them.
-- **Independence and shipping, 20.** You chose a host, wired up a database and environment variables, deployed, and fixed what broke. Without handholding.
-- **Product judgment, 15.** You built the right 20 percent. The core flow is obvious in 30 seconds.
-- **Code quality, 15.** Readable, structured, tested. Not gold-plated.
+## Running locally
 
-A smaller product with clear thinking beats a bigger product nobody can explain.
+### Option 1: Docker (everything in one command)
 
-## How to submit
+Requires Docker Desktop.
 
-Send all of the following in one message or form submission:
+```bash
+git clone <this repo> && cd <repo>
+cp .env.example .env            # then set your own POSTGRES_PASSWORD
+docker compose up --build
+```
 
-1. Your name, email, and resume or LinkedIn profile.
-2. Track number and name.
-3. Deployed URL. Demo login if needed.
-4. Repo URL.
-5. Video walkthrough URL, 3 to 5 minutes. Unlisted YouTube, Loom, or similar is fine.
-6. AI interaction history. Export or share link from every AI tool you used. If a tool cannot export, include screenshots or a transcript file in your repo.
-7. AI log and decision log. Templates are in [`templates/`](templates/). Put the filled versions in your repo.
-8. Start and end time of your 24 hours, and roughly how many hours you actually worked.
+- App: http://localhost:8080
+- API docs: http://localhost:8000/docs
 
-Incomplete submissions are hard to evaluate fairly, so they score lower. If something broke and you could not finish, submit anyway and explain what happened in your decision log. How you handle a broken deploy tells us a lot.
+On first start, the API creates its tables and loads the 30 listings (a copy of `data/properties.json` in `backend/app/seed_data/`).
 
-## Questions
+### Option 2: without Docker (for development)
 
-Ambiguity is part of the test. If the brief does not specify something, decide, write the decision down, and move on. That is the job.
+Requires Python 3.12, Node 22, and a Postgres database (the Docker `db` service on port 5433 works).
 
-Good luck. Build something you are proud to walk us through.
+```bash
+# backend
+cd backend
+python3.12 -m venv .venv && source .venv/bin/activate
+pip install -r requirements-dev.txt
+export DATABASE_URL=postgresql://dealdesk:<your-password>@localhost:5433/dealdesk
+uvicorn --factory app.main:create_app --reload        # http://localhost:8000
+
+# frontend (second terminal)
+cd frontend
+npm ci
+npm run dev                                           # http://localhost:5173 (proxies /api to :8000)
+```
+
+### Environment variables (names only, never commit values)
+
+| Name | Where | Purpose |
+| --- | --- | --- |
+| `DATABASE_URL` | backend | Postgres connection string (required) |
+| `CORS_ORIGINS` | backend | Comma-separated frontend URLs allowed to call the API |
+| `SEED_ON_STARTUP` | backend | `true` loads the sample listings into an empty database |
+| `VITE_API_URL` | frontend build | Backend URL in production (blank locally) |
+| `POSTGRES_USER`, `POSTGRES_PASSWORD`, `POSTGRES_DB` | `.env` for docker compose | Local database |
+
+Reset the sample data: `docker compose exec backend python -m app.seed --reset`
+
+## Tests
+
+**163 tests: 115 backend (unit + integration, also run on real PostgreSQL) and 48 frontend.**
+
+```bash
+# Backend, fast (SQLite for integration tests)
+cd backend && .venv/bin/pytest
+
+# Backend against real PostgreSQL (uses a separate *_test database)
+docker compose --profile test run --rm backend-test
+
+# Frontend
+cd frontend && npm test
+
+# End-to-end smoke test against a running stack or a deployed API
+./scripts/smoke_test.sh                                   # local docker stack
+./scripts/smoke_test.sh https://<your-api>.onrender.com   # deployed
+```
+
+What they cover:
+- **Finance (unit):** a worked example checked against hand calculations ($100k house → $54,000 flip profit, $10,260 NOI, $498.98 mortgage from a standard amortization table), the 70% and 1% rules, break-even buffers (proved by plugging the buffer back in and getting $0 profit), zero-interest and all-cash edge cases, and what-if scenarios.
+- **Scoring (unit):** every rating threshold at its exact boundary, tier-before-metric ranking, Top 3 eligibility (Pending and bad data excluded), and reason text.
+- **Data quality (unit):** each blocking and warning rule, including the real seed cases P001 and P029.
+- **Pagination (unit + integration):** paging through every page returns each listing exactly once in ranking order (both strategies, with filters); the Top 3 and counts are the same on every page; **no repeats when a listing jumps to #1 mid-scroll**; malformed and wrong-strategy cursors give 400.
+- **Shortlist plans and schema upgrade:** plan saved, filtered, changed and not overwritten by a second save; an old v1.0 database gains the plan column on startup and keeps its bookmarks.
+- **API (integration):** ranking order, filters, the what-if math through HTTP, overrides that change the math and can be cleared, the shortlist flow (idempotent add, notes, delete), assumption save and reset, validation errors (422), 404s, and **persistence across an app restart** with no double seeding.
+- **Frontend:** formatting, the API client (query building, error messages, network failure), cards never hiding a data warning, "Saved · Flip" labels, the Deals page (top-3 layout, strategy switch remembered, filters sent to the API, saving records the current plan, **Load more sends the cursor**, error and retry), the Shortlist page (Flips/Rentals tabs, only that plan's rows shown, best value highlighted, moving or filing a house), and the Assumptions page (percent ↔ fraction conversion).
+
+## Documentation
+
+**Ready-made PDFs** (diagrams included, no setup needed): [`docs/pdf/`](docs/pdf/). Start with
+[`DealDesk-Documentation.pdf`](docs/pdf/DealDesk-Documentation.pdf), which has everything in one file with a table of contents. Each document is also its own PDF.
+
+**Suggested reading order:**
+
+| # | Document | What it answers | Time |
+| --- | --- | --- | --- |
+| 1 | This README | What it is, how to run it, how it's tested | 5 min |
+| 2 | [DECISION_LOG.md](DECISION_LOG.md) | Why it's built this way: the decisions, assumptions and cuts | 5 min |
+| 3 | [docs/DESIGN.md](docs/DESIGN.md) | Architecture, every formula, **sequence diagrams** for each user flow (6.1–6.6), the API, pagination, security | 10 min |
+| 4 | [docs/DATABASE.md](docs/DATABASE.md) | **Database design:** ER diagram (and how to read it), every column, the real SQL, and normalization from 1NF to BCNF | 10 min |
+| 5 | [AI_LOG.md](AI_LOG.md) and [docs/ai-history/](docs/ai-history/) | How AI was used, where it was wrong, and how the work was checked | 5 min |
+
+### Database design in one minute
+
+Three tables, each holding one kind of fact:
+
+```
+properties (id PK) ──1 : 0..1── shortlist_items (property_id FK, UNIQUE)      assumption_sets (id = 1)
+  a listing, as delivered,        a house Maya saved: her plan and note        her rates and buy box
+  + Maya's corrections (JSONB)
+```
+
+- **Nothing calculated is stored.** Profit, ratings and rank are worked out when they are read, so changing an assumption can never leave stale numbers behind.
+- **Normalization:** all tables meet **BCNF** for the facts they store. Every determinant is a key, including `shortlist_items.property_id`, which is a key because of its `UNIQUE` constraint.
+- **Three deliberate exceptions, each explained with the fully normalized alternative:**
+  - two small JSONB columns: Maya's corrections, and her assumptions
+  - city and state kept next to ZIP, because listing data is kept exactly as delivered and flagged, not "fixed"
+
+  See [DATABASE.md, sections 5 and 6](docs/DATABASE.md).
+
+### Rebuilding the PDFs
+
+The PDFs are generated from the Markdown files. Rebuild them after editing any doc:
+
+```bash
+./scripts/build_pdf.sh        # needs Node 18+ and Chrome/Chromium; set CHROME_PATH if not found
+```
+
+This installs the tool's packages ([`tools/pdf/`](tools/pdf/): marked, mermaid, puppeteer-core) on the first run. It then turns each document into HTML, draws every Mermaid diagram offline, and prints to `docs/pdf/` with the Chrome already on your machine. If any diagram fails to draw, it stops with an error naming the file, so a broken diagram can't slip into the PDFs.
+
+## AI usage
+
+- [AI_LOG.md](AI_LOG.md): tools, the prompts that mattered, where the AI was wrong, and how the work was verified
+- [docs/ai-history/](docs/ai-history/): the full prompt log and exported transcript
+
+## Deploying
+
+Step-by-step for Neon + Render + Vercel: [docs/DEPLOYMENT.md](docs/DEPLOYMENT.md).
+
+## Known limitations
+
+- **One user, no login.** Everyone who opens the URL shares one shortlist and one set of assumptions. That's fine for a demo, but wrong for a team.
+- **Estimates are taken at face value** unless Maya corrects them. There are no comps or market data behind ARV or rent.
+- **Rental math is simplified:** one expense ratio instead of itemized tax and insurance, and no appreciation, principal paydown or tax effects. Cap rate is measured on all-in cost, not on market value.
+- **Free hosting sleeps.** The first load after ~15 idle minutes takes ~30–60 s.
+- **No admin screen to add listings.** New listings come from the seed file. Corrections happen through overrides.
+- **Schema changes** use one small, tested upgrade step (`app/migrations.py`) on top of `create_all`. Switch to Alembic before the schema changes much more.
+- **Some data rules live in the API, not the database:** the allowed plan values (`flip`/`rental`), the override whitelist, and the single assumptions row. The API is the only writer, so this is safe today. `CHECK` constraints are the next step ([DATABASE.md, section 7](docs/DATABASE.md)).
+- The challenge brief is kept in [docs/CHALLENGE.md](docs/CHALLENGE.md).

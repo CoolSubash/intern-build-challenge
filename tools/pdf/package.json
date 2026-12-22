@@ -1,0 +1,14 @@
+{
+  "name": "dealdesk-docs-pdf",
+  "private": true,
+  "description": "Builds the PDF versions of the DealDesk docs (diagrams included) into docs/pdf/.",
+  "type": "module",
+  "scripts": {
+    "build": "node build-pdf.mjs"
+  },
+  "dependencies": {
+    "marked": "^18.4.2",
+    "mermaid": "^13.0.0",
+    "puppeteer-core": "^26.3.0"
+  }
+}
