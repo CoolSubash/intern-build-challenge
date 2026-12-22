@@ -97,6 +97,13 @@ Full reasoning is in the [decision log](DECISION_LOG.md). The top three:
 Browser ──► Vercel (static SPA) ──VITE_API_URL──► Render (FastAPI) ──DATABASE_URL──► Neon (Postgres)
 ```
 
+**Why this stack:**
+- **React + TypeScript (Vite, Tailwind):** the deal cards, sliders and tabs are reusable components. The API's responses are described as TypeScript types, so the frontend can't use a field that doesn't exist or treat a number as text. Tailwind made the phone layout quick to get right.
+- **Python + FastAPI:** the finance math reads almost like the formulas on paper and is easy to unit-test with pytest. FastAPI checks every input (a slider value out of range gets a 422, not a wrong number) and generates the interactive API docs at `/docs`.
+- **PostgreSQL:** the data is relational (a bookmark points to one listing, one bookmark per house), so foreign keys and a unique constraint enforce the rules, and it must survive redeploys. Maya's corrections fit in one JSONB column. Neon's free tier doesn't expire.
+- **Docker:** one command runs the whole stack for a reviewer, and Render deploys the same image I test locally.
+- **Considered and not chosen:** Next.js with the math in TypeScript (I wanted the math in one tested Python module), SQLite (data would be lost on free hosts that reset their disk), and MongoDB (the data has clear relations).
+
 Design doc with formulas and **sequence diagrams**: [docs/DESIGN.md](docs/DESIGN.md). Database design: [docs/DATABASE.md](docs/DATABASE.md).
 
 ```
