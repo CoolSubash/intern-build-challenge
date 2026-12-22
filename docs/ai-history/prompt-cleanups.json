@@ -45,6 +45,23 @@
     "44": "Please refine the prompts I wrote: improve the grammar and the way I asked, where possible.",
     "45": "Don't keep my original prompts. Replace them with grammatically correct, better-worded versions.",
     "46": "Don't change anything in the AI history prompts, the README or the AI log. Just review them and tell me whether they look good or need any grammar fixes.",
-    "47": "Okay, fix the issues now."
+    "47": "Okay, fix the issues now.",
+    "48": "Check whether everything is ready for submission.",
+    "49": "The templates folder says clearly where each document goes. Please check it, and fill in the submission template with my resume, LinkedIn and everything else it asks for.",
+    "50": "Here are my name and email (from my resume). The start date is today, the end time is today when I submit, and I spent roughly 2–3 hours.",
+    "51": "[Attached my resume as a PDF.]",
+    "52": "[Approved the blocked commit and push of SUBMISSION.md.]",
+    "53": "Please make the changes on lines 26 and 31 yourself.",
+    "54": "Can you also explain why I chose this stack?",
+    "55": "In the technical decision, add what I explored and why I chose this stack. In the limitations, cover security (for example row-level security) and how the app handles multiple users and concurrency. Explain everything clearly.",
+    "56": "What is still empty?",
+    "57": "Can I send you screenshots, and can you create the video with my voice?",
+    "58": "Both: the script and the silent video.",
+    "59": "Can you add my voice to the video as well?",
+    "60": "Can I read the script here, and you record and save it for me?",
+    "61": "Ready.",
+    "62": "Done reading.",
+    "63": "You didn't combine them: the walkthrough video has no sound.",
+    "64": "Here's the video: https://youtu.be/NVTeWEK0tf0. Don't add the video folder to the repo, and put every unnecessary folder in .gitignore."
   }
 }

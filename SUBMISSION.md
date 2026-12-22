@@ -11,11 +11,11 @@ Filled in from [`templates/SUBMISSION.md`](templates/SUBMISSION.md). Everything 
 | Deployed URL | https://intern-build-challenge.vercel.app |
 | Demo login | Not needed: there is no login |
 | Repo | https://github.com/CoolSubash/intern-build-challenge (public) |
-| Video walkthrough (3–5 min) | _TODO_ |
+| Video walkthrough (3–5 min) | https://youtu.be/NVTeWEK0tf0 (3:16) |
 | AI interaction history | [docs/ai-history/](docs/ai-history/): [prompt log](docs/ai-history/PROMPTS.md) and the [full Claude Code transcript](docs/ai-history/claude-code-transcript.md). Claude Code was the only AI tool used. |
 | AI log | [AI_LOG.md](AI_LOG.md), filled in from [`templates/AI_LOG.md`](templates/AI_LOG.md) |
 | Decision log | [DECISION_LOG.md](DECISION_LOG.md), filled in from [`templates/DECISION_LOG.md`](templates/DECISION_LOG.md) |
-| Start and end of the 24 hours | Start: Dec 21, 2026, 6:06 PM EST · End: Dec 22, 2026, 2:45 AM EST (US Eastern Time) |
+| Start and end of the 24 hours | Start: Dec 21, 2026, 6:06 PM EST · End: Dec 22, 2026, 11:39 AM EST (US Eastern Time) |
 | Hours actually worked | About 2–3 hours |
 
 ## Checklist
@@ -27,7 +27,7 @@ Filled in from [`templates/SUBMISSION.md`](templates/SUBMISSION.md). Everything 
 - [x] Deployed URL, working when clicked
 - [x] Demo login, if the product needs one (it doesn't)
 - [x] Repo URL, public or shared with us
-- [ ] Video walkthrough URL, 3 to 5 minutes
+- [x] Video walkthrough URL, 3 to 5 minutes
 - [x] AI interaction history, export or share link, for every AI tool used
 - [x] AI log in the repo, filled in from `templates/AI_LOG.md`
 - [x] Decision log in the repo, filled in from `templates/DECISION_LOG.md`

@@ -36,6 +36,8 @@ def redact(text: str) -> str:
     text = text.replace(username, "[user]")
     for word in extra:
         text = re.sub(re.escape(word), "[redacted]", text, flags=re.IGNORECASE)
+    # Phone numbers (US style: 555-555-5555, 555.555.5555, 5555555555)
+    text = re.sub(r"(?<!\d)\d{3}[-. ]?\d{3}[-. ]?\d{4}(?!\d)", "[phone removed]", text)
     # Any other email-looking strings
     text = re.sub(r"[A-Za-z0-9._%+-]+@(?!anthropic\.com)[A-Za-z0-9.-]+\.[A-Za-z]{2,}", "[email removed]", text)
     return text

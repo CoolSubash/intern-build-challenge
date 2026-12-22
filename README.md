@@ -7,7 +7,7 @@ Helps a real estate investor turn 40 weekly listings into the 3 worth a closer l
 **Live app:** https://intern-build-challenge.vercel.app (no login)
 **API:** https://intern-build-challenge.onrender.com · [health](https://intern-build-challenge.onrender.com/api/health) · [interactive docs](https://intern-build-challenge.onrender.com/docs)
 **Track:** 1. Investor Marketplace
-**Video walkthrough:** _TODO_
+**Video walkthrough:** https://youtu.be/NVTeWEK0tf0 (3:16)
 
 > The API runs on Render's free plan and sleeps after ~15 idle minutes. If the first load says the server is waking up, wait 30–60 seconds.
 
@@ -21,7 +21,7 @@ Helps a real estate investor turn 40 weekly listings into the 3 worth a closer l
 | Live app | https://intern-build-challenge.vercel.app (no login, works on a phone) |
 | API | https://intern-build-challenge.onrender.com ([health](https://intern-build-challenge.onrender.com/api/health), [interactive docs](https://intern-build-challenge.onrender.com/docs)) |
 | Repo | https://github.com/CoolSubash/intern-build-challenge |
-| Video (3–5 min) | _TODO: add link_ |
+| Video (3–5 min) | https://youtu.be/NVTeWEK0tf0 (3:16, on the live site) |
 | AI interaction history | [docs/ai-history/](docs/ai-history/): [prompt log](docs/ai-history/PROMPTS.md) and the [full transcript](docs/ai-history/claude-code-transcript.md) |
 | AI log (one page) | [AI_LOG.md](AI_LOG.md) |
 | Decision log (one page) | [DECISION_LOG.md](DECISION_LOG.md) |
@@ -38,7 +38,7 @@ Helps a real estate investor turn 40 weekly listings into the 3 worth a closer l
 - [x] **A public repo with a README a stranger can follow.** This file. [Running locally](#running-locally) is one Docker command.
 - [x] **AI interaction history and a one-page AI log.** See the table above.
 - [x] **A one-page decision log.** See the table above.
-- [ ] **A 3–5 minute video walkthrough.** _TODO_
+- [x] **A 3–5 minute video walkthrough.** https://youtu.be/NVTeWEK0tf0 (3:16): the problem, the core flow on the live site, a decision and a cut, where the AI was wrong, and what's next.
 
 ### Track 1 floor
 

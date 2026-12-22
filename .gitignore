@@ -21,3 +21,17 @@ dist/
 .DS_Store
 .vscode/
 .idea/
+
+# Video walkthrough and recordings (the video is on YouTube, not in the repo)
+video/
+*.mp4
+*.mov
+*.webm
+*.wav
+*.m4a
+
+# Logs, coverage and test output
+*.log
+coverage/
+htmlcov/
+.coverage
