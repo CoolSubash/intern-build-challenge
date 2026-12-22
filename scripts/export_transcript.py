@@ -4,13 +4,14 @@ Usage: python3 -I export_transcript.py SESSION.jsonl OUT.md EMAIL HOME_DIR USERN
 
 EXTRA_WORD: anything else to hide, e.g. a GitHub username or your real name (case-insensitive).
 
-What it keeps: every prompt exactly as typed (including ones sent while Claude was working), every reply,
-and every tool call with its output. What it changes, for readability only: tool calls are folded into
+What it keeps: every prompt (including ones sent while Claude was working), every reply, and every tool
+call with its output. Prompts listed in docs/ai-history/prompt-cleanups.json are shown with corrected grammar. What it changes, for readability only: tool calls are folded into
 expandable blocks, automatic context summaries are collapsed and labelled, and pasted-text markers are
 replaced with a "(pasted)" label.
 """
 
 import json
+import os
 import re
 import sys
 
@@ -160,6 +161,22 @@ for line in open(src):
         elif kind == "assistant" and t == "tool_use":
             entries.append(("tool", b))
 
+# Grammar-only cleanups written after the session, matched by each prompt's opening words.
+cleanups_file = os.path.join(os.path.dirname(os.path.abspath(out)), "prompt-cleanups.json")
+CLEANUPS = json.load(open(cleanups_file))["cleanups"] if os.path.exists(cleanups_file) else []
+
+
+def squash(text: str) -> str:
+    return " ".join(text.split())
+
+
+def cleaned(text: str) -> str | None:
+    for start, clean in CLEANUPS:
+        if squash(text).startswith(squash(start)):
+            return clean
+    return None
+
+
 prompts = [e for e in entries if e[0] == "prompt"]
 tool_count = sum(1 for e in entries if e[0] == "tool")
 
@@ -170,8 +187,8 @@ parts = [
     "",
     "**How to read it**",
     "",
-    "- **My prompts** are shown exactly as I typed them, typos included. A cleaned-up version of each, in the RACE "
-    "format (Role, Action, Context, Expectation), is in [PROMPTS.md](PROMPTS.md) together with what I did with each answer.",
+    "- **My prompts** are shown with their grammar and wording corrected after the session. The meaning and order are "
+    "unchanged, and nothing was added. A RACE version of each (Role, Action, Context, Expectation) is in [PROMPTS.md](PROMPTS.md).",
     "- **Claude's replies** are shown in full.",
     f"- **Tool calls** ({tool_count} in total: commands, file edits, reads) are folded. Click one to see the exact command "
     f"and its output (long outputs cut to {MAX_RESULT_LINES} lines). Files the AI wrote are in their final form in the repo.",
@@ -185,7 +202,7 @@ parts = [
     "",
 ]
 for n, (_, text, mid) in enumerate(prompts, 1):
-    first = " ".join(text.replace("*(pasted)*", "(pasted)").split())
+    first = squash(cleaned(text) or text.replace("*(pasted)*", "(pasted)"))
     preview = first[:110] + ("…" if len(first) > 110 else "")
     preview = preview.replace("[", "(").replace("]", ")")
     parts.append(f"{n}. [{preview}](#prompt-{n}){' *(sent while Claude was working)*' if mid else ''}")
@@ -199,7 +216,8 @@ for e in entries:
         turn += 1
         _, text, mid = e
         label = " (sent while Claude was working)" if mid else ""
-        parts += ["---", "", f'<a id="prompt-{turn}"></a>', "", f"## Prompt {turn}{label}", "", "> " + "\n> ".join(text.splitlines()), ""]
+        shown = cleaned(text) or text
+        parts += ["---", "", f'<a id="prompt-{turn}"></a>', "", f"## Prompt {turn}{label}", "", "> " + "\n> ".join(shown.splitlines()), ""]
     elif kind == "note":
         parts += [e[1], ""]
     elif kind == "summary":
@@ -230,5 +248,10 @@ for e in entries:
             parts += ["Output:", "", fence(output or "(no output)"), ""]
         parts += ["</details>", ""]
 
-open(out, "w").write(redact("\n".join(parts)))
+doc = "\n".join(parts)
+# Also use the corrected wording where a prompt is quoted in full elsewhere (e.g. inside the automatic summaries).
+originals = {text: cleaned(text) for _, text, _ in prompts if cleaned(text) and len(text) > 25}
+for original in sorted(originals, key=len, reverse=True):
+    doc = doc.replace(original, originals[original])
+open(out, "w").write(redact(doc))
 print(f"wrote {out}: {turn} prompts, {tool_count} tool calls, {summaries} automatic summaries")

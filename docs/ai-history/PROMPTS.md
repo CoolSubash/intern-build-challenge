@@ -3,17 +3,17 @@
 My prompts in order, with what the AI did in response and what I did with it.
 
 **How to read each entry:**
-- **As typed:** the prompt exactly as I sent it, typos included. This is what the AI acted on, and it matches the [full transcript](claude-code-transcript.md).
-- **Refined (RACE):** the same request rewritten afterwards in the RACE format, so the intent is easy to follow:
+- **Prompt:** what I asked, with the grammar and wording corrected after the session. The meaning is unchanged and nothing was added. The [full transcript](claude-code-transcript.md) shows the same wording.
+- **Refined (RACE):** the same request in the RACE format, so the intent is easy to follow:
   **R**ole (who the AI should act as), **A**ction (what to do), **C**ontext (the situation and constraints), **E**xpectation (what a good result looks like).
-  The refined versions were written after the session for readability. They add no new instructions.
+  These were also written after the session for readability. They add no new instructions.
 - **AI:** what it did. **Me:** what I did with it.
 
 ---
 
 ### 1. Understand the challenge
-**As typed:**
-> https://github.com/manpow/intern-build-challenge get this and explain what actually i need to do as well explain clealry as well okay what is the prohect about and evrything
+**Prompt:**
+> Please read https://github.com/manpow/intern-build-challenge and explain clearly what I actually need to do. What is the project about, and what does it involve?
 
 **Refined (RACE):**
 - **Role:** Act as a mentor who explains software projects to a first-time intern applicant.
@@ -25,8 +25,8 @@ My prompts in order, with what the AI did in response and what I did with it.
 **Me:** Understood the requirements. Leaned toward Track 3 at first.
 
 ### 2. Set the stack and the requirements
-**As typed:**
-> okay can u do one things letsa so teack 3 use typesirpt backend python fast api and datbasse postgrsql and we will have design as wwell sequence diagram as well and reqadme.md dpccker as well and deploy in free site explain where i can do that no ahrdcode of any senstive and do a log as well whatever i search for the ai things as well do u udnerstand first explain u udnertsand it
+**Prompt:**
+> Let's do Track 3. Use TypeScript, a Python FastAPI backend and PostgreSQL. Include a design doc with sequence diagrams, a README and Docker, and deploy it on a free host (please explain where I can do that). Don't hard-code anything sensitive. Also keep a log of everything I ask the AI. Before you start, explain back what you understood.
 
 **Refined (RACE):**
 - **Role:** Act as a senior full-stack engineer planning a project before writing code.
@@ -37,8 +37,8 @@ My prompts in order, with what the AI did in response and what I did with it.
 **AI:** Restated the plan before building: what Track 3 would do, the stack, the docs, no secrets in code, the free hosts (Neon / Render / Vercel). It flagged that "TypeScript backend" probably meant a TypeScript frontend and asked me to confirm.
 
 ### 3. Confirm hosting and location
-**As typed:**
-> use the same this intern buld chlalneger fodler and yes neon render ervel is good
+**Prompt:**
+> Use this same intern-build-challenge folder. And yes, Neon, Render and Vercel are good.
 
 **Refined (RACE):**
 - **Role:** Same engineer.
@@ -50,8 +50,8 @@ My prompts in order, with what the AI did in response and what I did with it.
 **Me:** Interrupted it to rethink the track (next prompt).
 
 ### 4. Rethink the track for design and frontend
-**As typed:**
-> which is good for showing designa s well froentned which application si best first explainwhich tack is goodf
+**Prompt:**
+> Which track is best for showing design and frontend skills? Please explain that first.
 
 **Refined (RACE):**
 - **Role:** Act as a product and frontend design advisor.
@@ -62,8 +62,8 @@ My prompts in order, with what the AI did in response and what I did with it.
 **AI:** Compared the three tracks on visual impact, frontend work, backend load, mobile fit, how easy each is to explain, and 24 h risk. It recommended Track 1 for a design/frontend showcase and proposed React + Vite + TypeScript + Tailwind.
 
 ### 5. Ask for a recommendation
-**As typed:**
-> which u suggest
+**Prompt:**
+> Which one do you suggest?
 
 **Refined (RACE):**
 - **Role:** Same advisor.
@@ -74,8 +74,8 @@ My prompts in order, with what the AI did in response and what I did with it.
 **AI:** Track 1, with five reasons (most visual, natural on a phone, easiest to explain, simple testable math, lowest risk) and an outline of the screens.
 
 ### 6. Build it
-**As typed:**
-> yes go with track 1 start building wrtite unit tets integration test and everything that is needed and ai log as well as needed by the proejct as well for me please okay all docker as well check locally first and we will deploy later after tgat
+**Prompt:**
+> Yes, go with Track 1. Start building, and write unit tests, integration tests and everything else the project needs, including the AI log. Set up Docker too. Let's check everything locally first and deploy after that.
 
 **Refined (RACE):**
 - **Role:** Act as a senior full-stack engineer building a production-quality demo.
@@ -93,8 +93,8 @@ My prompts in order, with what the AI did in response and what I did with it.
 7. Wrote the README, design doc with sequence diagrams, deployment guide, decision log, this log and the AI log.
 
 ### 7. Hand off the remaining paperwork
-**As typed:**
-> can u do for me rgus a well
+**Prompt:**
+> Can you do this part for me as well?
 
 **Refined (RACE):**
 - **Role:** Same engineer.
@@ -107,8 +107,16 @@ It wrote `scripts/export_transcript.py`, exported the session to `claude-code-tr
 **Me:** _TODO: rewrite the drafted sections in my own words; redo the P004 check with a calculator._
 
 ### 8–12. Understanding what was built
-**As typed:**
-> do i need prompt as well · run this and i want to see how it look · what we did actually in this app … · explain this clelay to me is it given or wr formualted this formula … · so what we did now explain clelary do we already build the applciation or not
+**Prompt:**
+> Do I need to include my prompts as well?
+>
+> Run the app. I want to see how it looks.
+>
+> What did we actually build in this app? Please explain clearly what the challenge asks us to do.
+>
+> Please explain the key math clearly. Were these formulas given in the challenge, or did we come up with them?
+>
+> So where are we now? Have we already built the application or not?
 
 **Refined (RACE):**
 - **Role:** Act as a patient teacher.
@@ -120,8 +128,8 @@ It wrote `scripts/export_transcript.py`, exported the session to `claude-code-tr
 **Me:** Used this to understand the product well enough to explain it in the video.
 
 ### 13. A confusion I found while using it
-**As typed:**
-> can u check when i save either flip or hold where it is asve and how do we ned separately or what exzplain that as well as book mark
+**Prompt:**
+> When I save a house from either the Flip or the Rental view, where is it saved? Do we need to store them separately? Please explain how bookmarks work.
 
 **Refined (RACE):**
 - **Role:** Act as a QA engineer investigating a confusing behaviour.
@@ -132,8 +140,8 @@ It wrote `scripts/export_transcript.py`, exported the session to `claude-code-tr
 **AI:** Checked the actual database. There was one shortlist table with no plan stored, so saving from Flip or Rental was identical, and the Shortlist page's Flip/Rental switch did nothing visible. It recommended keeping one list but storing the plan per bookmark.
 
 ### 14. Fix it, and add pagination
-**As typed:**
-> yes it was mynconver when i sagve i dont see it is for rent or flip so that get me in confuson aas well and for data as well canj u include the oagination when loafing insread of single apply cursor pagination if possible compare ofset based vs cirsor page pagination and let me know which is best
+**Prompt:**
+> Yes, that confused me: when I save a house, I can't see whether it was saved as a rental or a flip. Also, instead of loading all the listings at once, can you add pagination, using cursor pagination if possible? Please compare offset and cursor pagination and tell me which is better.
 
 **Refined (RACE):**
 - **Role:** Same engineer.
@@ -151,8 +159,10 @@ Two mistakes along the way (best-value highlight, a stale test image) were caugh
 **Me:** _TODO: one line on whether the new shortlist is clear to me now._
 
 ### 15–16. Why can I switch Flip/Rental on the Shortlist?
-**As typed:**
-> quick question why ia m able to change button flip and rental can u explain me in save page as well · isnot the flip oage show flip part and so when i saved …
+**Prompt:**
+> Quick question: why can I switch a saved house between Flip and Rental on the Shortlist page? Please explain.
+>
+> Shouldn't the Flip page show only flips? Here's how I understand it: the data is the same, and we apply the flip or rental math to it, so we don't want to save the same house several times. A house is saved as whatever I saved it for, and I can switch it later if I want to compare.
 
 **Refined (RACE):**
 - **Role:** Act as a product designer explaining a design choice.
@@ -163,8 +173,8 @@ Two mistakes along the way (best-value highlight, a stale test image) were caugh
 **AI:** Explained that the same house can be analysed either way, so the plan is a label on the bookmark: saved for the view I was in, changeable later. I agreed with keeping one bookmark per house.
 
 ### 17. Cleaner shortlist and a travel-site style redesign
-**As typed:**
-> can u fo one thign only show the necessary fdo rflip and rent dont show the row that is not needed and make the design little better as well remvoe button like that can u do for me proper design of the applciaiton like expedia like that
+**Prompt:**
+> On the Shortlist, show only the rows needed for flips or for rentals, and hide the ones that don't apply. Also improve the design and the buttons. Can you give the whole app a proper design, like Expedia?
 
 **Refined (RACE):**
 - **Role:** Act as a senior product designer, inspired by travel booking sites like Expedia.
@@ -176,8 +186,8 @@ Two mistakes along the way (best-value highlight, a stale test image) were caugh
 **Me:** _TODO: one line on how the redesign feels to use._
 
 ### 18. What is an assumption? And make it responsive
-**As typed:**
-> can u explain what actually is asumption and make sure it is responsive as well can u do that for me as well
+**Prompt:**
+> Can you explain what an assumption is? Also make sure the app is responsive.
 
 **Refined (RACE):**
 - **Role:** Act as a teacher and a responsive-design reviewer.
@@ -189,8 +199,8 @@ Two mistakes along the way (best-value highlight, a stale test image) were caugh
 **Me:** _TODO: one line in my own words on what an assumption is._
 
 ### 19. Cleaner Shortlist page
-**As typed:**
-> http://localhost:8080/shortlist redesign this page clealry more neet and clean for me
+**Prompt:**
+> Please redesign the Shortlist page (http://localhost:8080/shortlist) so it's neat and clean.
 
 **Refined (RACE):**
 - **Role:** Act as a UI designer.
@@ -202,8 +212,8 @@ Two mistakes along the way (best-value highlight, a stale test image) were caugh
 **Me:** _TODO: one line on whether this is easier to read._
 
 ### 20. Cleaner deal page, and why the sliders go negative
-**As typed:**
-> redesign the deal detail page clean like this as well moreover the in the and in the sldier what is that r cost like that why it can go to nehative value as well check that as well … [pasted the "Your numbers" section] … remvoe home logo it create little ugly deisgn rightnow
+**Prompt:**
+> Redesign the deal detail page so it's clean like the Shortlist. On the sliders, what does the cost mean, and why can it go negative? Please check that. [Pasted the "Your numbers" section.] Look at this section as well. Also remove the home picture; it makes the design look a little ugly.
 
 **Refined (RACE):**
 - **Role:** Act as a UI designer and a reviewer of the finance logic.
@@ -215,8 +225,8 @@ Two mistakes along the way (best-value highlight, a stale test image) were caugh
 **Me:** _TODO: one line on whether the sliders make sense to me now._
 
 ### 21. Correction: wrong picture removed
-**As typed:**
-> why u remove house from yhe detail iw antt tfrom savemark not from detail
+**Prompt:**
+> Why did you remove the house picture from the deal page? I wanted it removed from the saved (Shortlist) page, not from the deal page.
 
 **Refined (RACE):**
 - **Role:** Same designer.
@@ -227,8 +237,8 @@ Two mistakes along the way (best-value highlight, a stale test image) were caugh
 **AI:** It had misread "remove home logo" and taken the picture off the deal page. It put the picture back on the deal page and removed the pictures from the Shortlist instead, moving "Remove" next to "Move to rentals" since the ✕ had been on the picture. Lesson: when a request is ambiguous, ask before acting. Here it had guessed and only flagged the guess afterwards.
 
 ### 22. Proper remove button with a confirmation
-**As typed:**
-> rightnow it has remove can u create a proper remove button or cross as well and when click some popup this willd elte do u want like that as wlel clealry
+**Prompt:**
+> Right now there's just a "Remove" link. Can you make a proper remove button, like a cross, and show a popup asking "This will delete it. Are you sure?" when I click it?
 
 **Refined (RACE):**
 - **Role:** Act as a UX designer focused on safe deletion.
@@ -240,8 +250,8 @@ Two mistakes along the way (best-value highlight, a stale test image) were caugh
 **Me:** _TODO_
 
 ### 23. Same popup on the Deals page star
-**As typed:**
-> add the same remove popup on the deals page star
+**Prompt:**
+> Add the same remove popup to the star on the Deals page.
 
 **Refined (RACE):**
 - **Role:** Same UX designer.
@@ -253,8 +263,8 @@ Two mistakes along the way (best-value highlight, a stale test image) were caugh
 **Me:** _TODO_
 
 ### 24. Same popup on the deal page star
-**As typed:**
-> add the same remove popup when removing from the deal page star
+**Prompt:**
+> Add the same popup when I remove a house with the star on the deal page.
 
 **Refined (RACE):**
 - **Role:** Same UX designer.
@@ -266,8 +276,8 @@ Two mistakes along the way (best-value highlight, a stale test image) were caugh
 **Me:** _TODO_
 
 ### 25. Popups everywhere they're needed, then a final check
-**As typed:**
-> add the same popup on the assumptions reset button add everywhrere where it is needed for me and moreover once u done let me know if evertyhing is done log and everyhting that is necessary as well ai log as well propelry as wel
+**Prompt:**
+> Add the same popup to the Reset button on the Assumptions page, and anywhere else it's needed. When you're done, tell me whether everything is finished, and update all the logs, including the AI log.
 
 **Refined (RACE):**
 - **Role:** Act as a UX designer and release checker.
@@ -279,8 +289,8 @@ Two mistakes along the way (best-value highlight, a stale test image) were caugh
 **Me:** _TODO_
 
 ### 26. Database design, PDFs, and a coverage check before deploying
-**As typed:**
-> did u make the design of database as well make that as well and sequence diagram as well … how database is design wy this 1nf 2nf 3nf bcnf if needed as well properl design doc as well and script to create pdf … add pdf as well … look if we cover evertyhing or not before we deploy it
+**Prompt:**
+> Did you design the database? If not, please do: a proper design doc with sequence diagrams and everything else that's needed. In the README, explain how to read the database design and why it is in 1NF, 2NF, 3NF and BCNF, where that applies. Add a script that creates PDFs, with instructions, and commit the PDFs here so reviewers don't have to create them. Then check whether we've covered everything before we deploy.
 
 **Refined (RACE):**
 - **Role:** Act as a database designer and technical writer.
@@ -300,8 +310,8 @@ Its first PDF run reported 9 broken diagrams. The diagrams were fine: its own sc
 **Me:** _TODO_
 
 ### 27. Shorten both logs to one page, then deploy
-**As typed:**
-> yes shorten both logs to one page and lets deploy it as well giuide how to deploy
+**Prompt:**
+> Yes, shorten both logs to one page. Then let's deploy: please guide me through it.
 
 **Refined (RACE):**
 - **Role:** Act as an editor and a deployment guide.
@@ -313,8 +323,8 @@ Its first PDF run reported 9 broken diagrams. The diagrams were fine: its own sc
 **Me:** _TODO_
 
 ### 28. Create the repo, push, add CI
-**As typed:**
-> yes create the repo and push, add ci too
+**Prompt:**
+> Yes, create the repo and push. Add CI too.
 
 **Refined (RACE):**
 - **Role:** Act as a DevOps engineer.
@@ -326,8 +336,10 @@ Its first PDF run reported 9 broken diagrams. The diagrams were fine: its own sc
 **Me:** _TODO_
 
 ### 29. Neon setup
-**As typed:**
-> Set up Neon for this app … / Set me up for Neon … wait for my confirmation before running the command
+**Prompt:**
+> Set up Neon for this app by following Neon's setup guide, and link it to my Neon project.
+>
+> Set me up for Neon, showing me each command and what it changes, and wait for my confirmation before running it.
 
 **Refined (RACE):**
 - **Role:** Act as a careful DevOps engineer.
@@ -339,8 +351,12 @@ Its first PDF run reported 9 broken diagrams. The diagrams were fine: its own sc
 **Me:** _TODO_
 
 ### 30. Render and Vercel errors
-**As typed:**
-> error: failed to solve: failed to read dockerfile … / {"detail":"Not Found"} / (both live URLs)
+**Prompt:**
+> [Pasted Render's build error: it couldn't find the Dockerfile.]
+>
+> [Pasted what the API's root address showed.]
+>
+> Here are my URLs: https://intern-build-challenge.vercel.app and https://intern-build-challenge.onrender.com
 
 **Refined (RACE):**
 - **Role:** Act as a deployment troubleshooter.
@@ -352,8 +368,8 @@ Its first PDF run reported 9 broken diagrams. The diagrams were fine: its own sc
 **Me:** _TODO_
 
 ### 31. No Claude in the commits
-**As typed:**
-> when adding remvoe claudefrom github for me please when commitng
+**Prompt:**
+> When committing, please remove Claude as a co-author on GitHub.
 
 **Refined (RACE):**
 - **Role:** Same engineer.
@@ -365,8 +381,8 @@ Its first PDF run reported 9 broken diagrams. The diagrams were fine: its own sc
 **Me:** _TODO_
 
 ### 32. Live URLs, checklist, final check
-**As typed:**
-> yes fixed cors add th elove url and evething prolerly as well for me readme.md allc hecbox as well and clealrey everything is ready or not explain to me
+**Prompt:**
+> Yes, I fixed CORS. Please add the live URLs and update everything properly, including all the checkboxes in the README. Then explain clearly whether everything is ready or not.
 
 **Refined (RACE):**
 - **Role:** Act as a release manager.
@@ -378,8 +394,8 @@ Its first PDF run reported 9 broken diagrams. The diagrams were fine: its own sc
 **Me:** _TODO_
 
 ### 33. Refine the prompts with RACE, clearer README
-**As typed:**
-> for the claude-code-trrancitpt can u make the romtp leittle beter for me refine so it isc lear what insturviton i ask use race framweork and moreover make the readme.md easily yo see evetything accroding to insitrucion hwat they ask as well ormpt refine as well proelry to me
+**Prompt:**
+> For the Claude Code transcript, can you refine my prompts so it's clear what I asked? Use the RACE framework. Also make the README show everything the instructions ask for, so it's easy to see.
 
 **Refined (RACE):**
 - **Role:** Act as an editor.
@@ -387,12 +403,12 @@ Its first PDF run reported 9 broken diagrams. The diagrams were fine: its own sc
 - **Context:** My original prompts are short and have typos. Reviewers read the AI history.
 - **Expectation:** Each prompt with a clear RACE version, the originals kept unchanged, and a README organised by the challenge's requirements.
 
-**AI:** Kept the transcript exactly as typed, because changing it would misrepresent what happened. It added a RACE version under each prompt in this file and a link from the top of the transcript, and reorganised the README around the challenge's own requirement list.
+**AI:** At first it kept the transcript exactly as typed (see 35). It added a RACE version under each prompt in this file and a link from the top of the transcript, and reorganised the README around the challenge's own requirement list.
 **Me:** _TODO_
 
 ### 34. A clean transcript, and every requirement checked and linked
-**As typed:**
-> make my claude code tranctipr alos good and clean and make szure that all the thinsg is done rpolery as well and make sure the eveyrthting ask is prolery checkbox and has a link so reviewr can see easily
+**Prompt:**
+> Make my Claude Code transcript clean and readable, and make sure everything is done properly. Every requirement should have a ticked checkbox and a link, so reviewers can find it easily.
 
 **Refined (RACE):**
 - **Role:** Act as an editor and a release checker.
@@ -400,7 +416,22 @@ Its first PDF run reported 9 broken diagrams. The diagrams were fine: its own sc
 - **Context:** Reviewers will open the transcript and the README first. The transcript is long and mixes my prompts with automatic messages.
 - **Expectation:** A readable transcript that still contains everything, and a README checklist where each item links to its evidence.
 
-**AI:** Rewrote the export script, not the transcript by hand, so the transcript stays a faithful export. It now starts with a clickable list of my 43 prompts. Tool calls are folded into expandable blocks with their output. Messages I sent while it was working are included and labelled. Automatic summaries, helper-agent reports and "command finished" notices are folded and marked as not typed by me. It found a password fragment and a partial Neon host that its own earlier checks had leaked into the transcript, removed both, and re-scanned to zero. It also checked every claim in the new README tables against the code and fixed three that were wrong (filter names, rating names, the rental ranking metric).
+**AI:** Rewrote the export script, not the transcript by hand, so the transcript stays a complete export. It now starts with a clickable list of my 43 prompts. Tool calls are folded into expandable blocks with their output. Messages I sent while it was working are included and labelled. Automatic summaries, helper-agent reports and "command finished" notices are folded and marked as not typed by me. It found a password fragment and a partial Neon host that its own earlier checks had leaked into the transcript, removed both, and re-scanned to zero. It also checked every claim in the new README tables against the code and fixed three that were wrong (filter names, rating names, the rental ranking metric).
+**Me:** _TODO_
+
+### 35. Correct the grammar of my prompts
+**Prompt:**
+> Please refine the prompts I wrote: improve the grammar and the way I asked, where possible.
+>
+> Don't keep my original prompts. Replace them with grammatically correct, better-worded versions.
+
+**Refined (RACE):**
+- **Role:** Act as an editor.
+- **Action:** Rewrite every prompt I sent with correct grammar and clearer wording, and show those versions instead of the originals.
+- **Context:** My prompts were typed quickly and are hard to read. Reviewers will read the transcript and this log.
+- **Expectation:** Clear, correct prompts with the same meaning, and a note saying they were edited.
+
+**AI:** Wrote a corrected version of each prompt (same meaning, nothing added) in [prompt-cleanups.json](prompt-cleanups.json). The export script and this log now show those versions instead of the typed ones, including where the automatic summaries quote them. It suggested keeping the originals, since the challenge asks for the real history. When I said not to keep them, it did as I asked, and added a note at the top of both files saying the prompts were corrected after the session.
 **Me:** _TODO_
 
 ---
