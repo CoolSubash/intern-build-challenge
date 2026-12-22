@@ -25,6 +25,7 @@ Helps a real estate investor turn 40 weekly listings into the 3 worth a closer l
 | AI interaction history | [docs/ai-history/](docs/ai-history/): [prompt log](docs/ai-history/PROMPTS.md) and the [full transcript](docs/ai-history/claude-code-transcript.md) |
 | AI log (one page) | [AI_LOG.md](AI_LOG.md) |
 | Decision log (one page) | [DECISION_LOG.md](DECISION_LOG.md) |
+| Submission details | [SUBMISSION.md](SUBMISSION.md), filled in from [`templates/SUBMISSION.md`](templates/SUBMISSION.md) |
 | Everything as PDF | [docs/pdf/DealDesk-Documentation.pdf](docs/pdf/DealDesk-Documentation.pdf) (one file), or each document in [docs/pdf/](docs/pdf/) |
 
 ### The floor (every track)
