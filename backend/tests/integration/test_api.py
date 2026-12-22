@@ -274,3 +274,28 @@ class TestShortlistPlans:
         assert client.patch("/api/shortlist/P021", json={}).status_code == 422
         assert client.patch("/api/shortlist/P021", json={"strategy": "hold"}).status_code == 422
         assert client.get("/api/shortlist", params={"plan": "hold"}).status_code == 422
+
+
+def test_two_saves_of_the_same_house_at_once_do_not_error(client, monkeypatch):
+    """Simulate the race: the second save doesn't see the first bookmark when it checks, then hits the
+    UNIQUE constraint on insert. It must get the existing bookmark (200), not a server error."""
+    from sqlalchemy.orm import Session
+
+    assert client.post("/api/shortlist", json={"property_id": "P021", "strategy": "flip"}).status_code == 201
+
+    real_scalar = Session.scalar
+    calls = {"n": 0}
+
+    def scalar_missing_first_lookup(self, stmt, *args, **kwargs):
+        calls["n"] += 1
+        if calls["n"] == 1 and "shortlist_items" in str(stmt):
+            return None  # the bookmark was saved by the other request a moment after this check
+        return real_scalar(self, stmt, *args, **kwargs)
+
+    monkeypatch.setattr(Session, "scalar", scalar_missing_first_lookup)
+    r = client.post("/api/shortlist", json={"property_id": "P021", "strategy": "rental"})
+    monkeypatch.undo()
+
+    assert r.status_code == 200
+    assert r.json()["strategy"] == "flip"  # the first save wins and is not overwritten
+    assert [i["property_id"] for i in client.get("/api/shortlist").json()] == ["P021"]

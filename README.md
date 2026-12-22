@@ -34,7 +34,7 @@ Helps a real estate investor turn 40 weekly listings into the 3 worth a closer l
 - [x] **One core user flow, end to end.** Ranked deals → the Top 3 and why → open a deal, try the what-if sliders → save it as a Flip or Rental → compare on the Shortlist. See [What I built](#what-i-built).
 - [x] **Real persistence.** Bookmarks, notes, plans, assumptions and corrections are stored in PostgreSQL (Neon). They survive a page refresh and a redeploy, which was checked on the live site.
 - [x] **A usable mobile layout.** Checked at 320, 390, 768, 1024 and 1280 px with no sideways scrolling. Filters become a bottom sheet and the Shortlist becomes cards on phones.
-- [x] **Tests for the core logic.** 165 tests: the flip and rental math against hand calculations, ranking rules, data-quality rules, the API and the UI. [CI](.github/workflows/ci.yml) runs them on every push. See [Tests](#tests).
+- [x] **Tests for the core logic.** 166 tests: the flip and rental math against hand calculations, ranking rules, data-quality rules, the API and the UI. [CI](.github/workflows/ci.yml) runs them on every push. See [Tests](#tests).
 - [x] **A public repo with a README a stranger can follow.** This file. [Running locally](#running-locally) is one Docker command.
 - [x] **AI interaction history and a one-page AI log.** See the table above.
 - [x] **A one-page decision log.** See the table above.
@@ -172,7 +172,7 @@ Reset the sample data: `docker compose exec backend python -m app.seed --reset`
 
 ## Tests
 
-**165 tests: 117 backend (unit + integration, also run on real PostgreSQL) and 48 frontend.**
+**166 tests: 118 backend (unit + integration, also run on real PostgreSQL) and 48 frontend.**
 
 **CI:** [GitHub Actions](.github/workflows/ci.yml) runs all of them on every push and pull request: ruff and pytest against a real PostgreSQL service, then the frontend typecheck, tests and production build. Deploys aren't done by CI: Render and Vercel redeploy by themselves when `main` changes.
 
@@ -197,7 +197,7 @@ What they cover:
 - **Data quality (unit):** each blocking and warning rule, including the real seed cases P001 and P029.
 - **Pagination (unit + integration):** paging through every page returns each listing exactly once in ranking order (both strategies, with filters); the Top 3 and counts are the same on every page; **no repeats when a listing jumps to #1 mid-scroll**; malformed and wrong-strategy cursors give 400.
 - **Shortlist plans and schema upgrade:** plan saved, filtered, changed and not overwritten by a second save; an old v1.0 database gains the plan column on startup and keeps its bookmarks.
-- **API (integration):** ranking order, filters, the what-if math through HTTP, overrides that change the math and can be cleared, the shortlist flow (idempotent add, notes, delete), assumption save and reset, validation errors (422), 404s, and **persistence across an app restart** with no double seeding.
+- **API (integration):** ranking order, filters, the what-if math through HTTP, overrides that change the math and can be cleared, the shortlist flow (idempotent add, two saves of the same house at once, notes, delete), assumption save and reset, validation errors (422), 404s, and **persistence across an app restart** with no double seeding.
 - **Frontend:** formatting, the API client (query building, error messages, network failure), cards never hiding a data warning, "Saved · Flip" labels, the Deals page (top-3 layout, strategy switch remembered, filters sent to the API, saving records the current plan, **Load more sends the cursor**, error and retry), the Shortlist page (Flips/Rentals tabs, only that plan's rows shown, best value highlighted, moving or filing a house), and the Assumptions page (percent ↔ fraction conversion).
 
 ## Documentation
@@ -257,7 +257,34 @@ Step-by-step for Neon + Render + Vercel, with the mistakes to avoid: [docs/DEPLO
 
 ## Known limitations
 
-- **One user, no login.** Everyone who opens the URL shares one shortlist and one set of assumptions. That's fine for a demo, but wrong for a team.
+### Security
+
+**In place:**
+- No secrets in code or git. The database URL and allowed origins come from environment variables, and `.env` is git-ignored.
+- Every input is validated by FastAPI/Pydantic: types, ranges and lengths, with unknown fields rejected. Bad input gets a 422, never a wrong number.
+- All SQL goes through SQLAlchemy with bound parameters, so there's no SQL injection through user input.
+- CORS allows only the Vercel site (and localhost), and only the methods and headers the app uses.
+- Encrypted connections: HTTPS on Vercel and Render, and `sslmode=require` to Neon. The API container runs as a non-root user.
+
+**Not in place, and what I'd do:**
+- **No login.** The brief asked for no login wall, so anyone with the URL can read and change the shortlist and assumptions. CORS only stops other websites in a browser; it doesn't stop someone calling the API directly. *Next:* accounts (for example Neon Auth or another OAuth provider), with every request tied to a user.
+- **No row-level security (RLS).** All rows belong to the one demo user, so there's nothing to separate yet. *Next:* add a `user_id` to shortlist items, assumptions and corrections ([DATABASE.md, section 8](docs/DATABASE.md)). The API filters by user, and Postgres RLS policies (`USING (user_id = current_setting('app.user_id'))`) act as a second line of defence if the API ever forgets a filter.
+- **The app connects as the database owner.** *Next:* a least-privilege role that can only read and write the three tables, not change the schema.
+- **No rate limiting.** *Next:* a limit per IP or per user in front of the write endpoints.
+
+### Several users at the same time
+
+**Handled:**
+- **Saving the same house twice at the same moment:** the database allows only one bookmark per house (`UNIQUE`). The second save gets the existing bookmark instead of an error. This is tested by simulating the race.
+- **Scrolling while the ranking changes:** cursor pagination, so no listing repeats or goes missing if someone else's change moves a deal up or down. Tested.
+- **Each request runs in its own database session and transaction,** and stale connections are checked before use (Neon closes idle ones).
+
+**Not handled:**
+- **Last write wins.** If two people edit the same note, plan, correction or assumptions at once, the later save silently replaces the earlier one. *Next:* a `version` column on each row, with the API returning 409 Conflict when the version a user edited is no longer current (optimistic locking).
+- **Shared data.** Everyone shares one shortlist and one set of assumptions, so one person's change re-scores the deals for everyone. Accounts fix this.
+- **Screens don't update live.** Someone else's change shows up on the next refresh or refetch.
+
+### Product and scale
 - **Estimates are taken at face value** unless Maya corrects them. There are no comps or market data behind ARV or rent.
 - **Rental math is simplified:** one expense ratio instead of itemized tax and insurance, and no appreciation, principal paydown or tax effects. Cap rate is measured on all-in cost, not on market value.
 - **Free hosting sleeps.** The first load after ~15 idle minutes takes ~30–60 s.

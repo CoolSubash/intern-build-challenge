@@ -24,7 +24,7 @@ One page. Every example in full: [docs/appendix/AI_LOG_FULL.md](docs/appendix/AI
 
 - **Tests use numbers worked out by hand,** not copied from the code: $100k price, $200k ARV, $20k repairs → $130,000 invested, $54,000 profit. Break-even buffers are plugged back in and must give exactly $0.
 - **Two real listings recomputed by hand:** P021 → $97,380 profit. P004: $147,000 price + $2,940 closing + $23,100 repairs (with the 10% buffer) + $8,820 holding = $181,860 invested; $259,000 ARV − $20,720 selling costs − $181,860 = **$56,420 profit, 31.0% ROI**. The live app shows the same numbers.
-- **117 backend tests** on SQLite *and* PostgreSQL, **48 frontend tests**, a smoke test, and screenshots at 320–1280 px.
+- **118 backend tests** on SQLite *and* PostgreSQL, **48 frontend tests**, a smoke test, and screenshots at 320–1280 px.
 
 ## What I did without AI
 
@@ -34,4 +34,4 @@ I chose the track, the stack and the hosting, and set the bar: tests, Docker, an
 
 ## Full history
 
-[Prompt log](docs/ai-history/PROMPTS.md) · [Exported transcript](docs/ai-history/claude-code-transcript.md) (personal details removed)
+[Prompt log](docs/ai-history/PROMPTS.md) · [Exported transcript](docs/ai-history/claude-code-transcript.md) 

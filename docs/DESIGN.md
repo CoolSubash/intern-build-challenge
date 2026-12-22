@@ -367,7 +367,18 @@ How it works here:
 - CORS allows only the configured frontend origins.
 - Every write is validated by Pydantic (types, ranges, unknown fields rejected). Strings are length-capped.
 - The container runs as a non-root user.
+- SQL only through SQLAlchemy with bound parameters (no string-built queries), so user input can't inject SQL.
 - No login, by decision. It is a single-user tool for a demo, and the challenge asks for no login wall. Adding auth is the first item if this becomes multi-user (see the decision log).
+- No row-level security yet, because every row belongs to the one demo user. With accounts: a `user_id` on shortlist items, assumptions and corrections ([DATABASE.md, section 8](DATABASE.md)), filtered by the API, plus Postgres RLS policies as a second check. The app should also connect as a least-privilege role instead of the database owner, and writes should be rate-limited.
+
+### 9.1 Concurrency
+
+| Situation | What happens | How |
+| --- | --- | --- |
+| Two saves of the same house at once | One bookmark; the second request gets it back (200), not an error | `UNIQUE (property_id)` plus catching the constraint error and rolling back. Tested by simulating the race |
+| Ranking changes while someone scrolls | No repeats, no skipped listings | Cursor pagination (section 8). Tested |
+| Two edits to the same note, plan, correction or assumptions | **Last write wins**, silently | Not handled. Next: a `version` column and 409 Conflict (optimistic locking) |
+| Database drops an idle connection | Reconnects transparently | `pool_pre_ping`, one session and transaction per request |
 
 ## 10. Interface rules
 

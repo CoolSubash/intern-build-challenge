@@ -5,6 +5,7 @@ from typing import Annotated, Literal
 
 from fastapi import APIRouter, Depends, HTTPException, Response
 from sqlalchemy import select
+from sqlalchemy.exc import IntegrityError
 from sqlalchemy.orm import Session, selectinload
 
 from app import deals as svc
@@ -76,7 +77,13 @@ def add_to_shortlist(body: ShortlistIn, session: DB, response: Response) -> dict
         response.status_code = 200
     else:
         session.add(ShortlistItem(property_id=body.property_id, note=body.note.strip(), strategy=body.strategy))
-        session.commit()
+        try:
+            session.commit()
+        except IntegrityError:
+            # Two saves of the same house at the same moment: both passed the check above, and the
+            # UNIQUE constraint let only one insert through. The other one gets the saved bookmark.
+            session.rollback()
+            response.status_code = 200
     return _item_dict(_get_item(session, body.property_id), svc.get_assumptions(session))
 
 

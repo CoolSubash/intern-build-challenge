@@ -11,7 +11,7 @@ Maya flips some houses and rents others, and has ~10 minutes a week to find the 
 1. **Product: no opaque score.** *Options:* a weighted 0–100 score; buy-box ratings plus one visible sort number. *Why:* "profit ≥ $30k and ROI ≥ 15%" can be read and edited, the order is predictable, and every card lists its reasons.
 2. **Product: flip and rental are separate lenses.** *Options:* a blended score; a toggle. *Why:* P007 is the #2 flip but a *Pass* as a rental, and blending hides that. Bookmarks remember their plan.
 3. **Product: Pending or broken listings never enter the Top 3, but stay visible with a flag.** *Why:* they waste a slot or give garbage math, and hiding them would cost trust.
-4. **Technical: React + TypeScript, Python FastAPI, PostgreSQL, Docker; all math in one tested Python module.** *Options:* Next.js with the math in TypeScript; SQLite or MongoDB. *Why:* Python keeps the finance formulas short and easy to test, FastAPI rejects bad inputs and documents the API at `/docs`, and the data is relational (one bookmark per listing) and must survive redeploys, so PostgreSQL. Docker runs the same image locally and on Render. Even the sliders call the API, because two copies of the formulas drift apart.
+4. **Technical: React + TypeScript, Python FastAPI, PostgreSQL, Docker; all math in one tested Python module.** *Explored:* Next.js full-stack (one language, but the math would live in TypeScript and run in two places), SQLite (free hosts wipe the disk on redeploy), MongoDB (the data is relational), Supabase (Postgres with login and row-level security built in, more than a no-login demo needs). *Why:* Python keeps the finance formulas short and easy to test, FastAPI rejects bad inputs and documents the API at `/docs`, and PostgreSQL enforces one bookmark per house and keeps data across redeploys. Docker runs the same image locally and on Render. Even the sliders call the API, because two copies of the formulas drift apart.
 5. **Hosting: Neon + Render (Docker) + Vercel, all free.** *Options:* Render Postgres (expires after 30 days), Railway (trial), Fly.io (no free tier). *Why:* Neon doesn't expire, and Render runs my tested Dockerfile. *Trade-off:* Render sleeps when idle, so the UI shows "waking up".
 
 Also: cursor pagination (no repeats or skips while rankings change) and asking before deleting saved work (full log, decisions 7–8).
@@ -33,7 +33,7 @@ Login (the brief wants no login wall), an admin screen and CSV import (overrides
 
 ## Hosting and cost
 
-Free tiers: **$0/month**. **With 1,000 users, what breaks first:** the sleeping free instance, then the shared shortlist (no accounts), then scoring every listing per request.
+Free tiers: **$0/month**. **With 1,000 users, what breaks first:** the sleeping free instance, then the shared shortlist (no accounts, so anyone can change it, and edits are last-write-wins), then scoring every listing per request. Details: [README, Known limitations](README.md#known-limitations).
 
 ## If I had one more week
 
