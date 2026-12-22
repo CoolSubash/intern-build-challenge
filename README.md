@@ -1,5 +1,7 @@
 # DealDesk
 
+[![CI](https://github.com/CoolSubash/intern-build-challenge/actions/workflows/ci.yml/badge.svg)](https://github.com/CoolSubash/intern-build-challenge/actions/workflows/ci.yml)
+
 Helps a real estate investor turn 40 weekly listings into the 3 worth a closer look, with every number explained.
 
 **Live URL:** _TODO: add after deploying (Vercel)_
@@ -114,6 +116,8 @@ Reset the sample data: `docker compose exec backend python -m app.seed --reset`
 ## Tests
 
 **163 tests: 115 backend (unit + integration, also run on real PostgreSQL) and 48 frontend.**
+
+**CI:** [GitHub Actions](.github/workflows/ci.yml) runs all of them on every push and pull request: ruff and pytest against a real PostgreSQL service, then the frontend typecheck, tests and production build. Deploys aren't done by CI: Render and Vercel redeploy by themselves when `main` changes.
 
 ```bash
 # Backend, fast (SQLite for integration tests)
