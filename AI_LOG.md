@@ -23,12 +23,12 @@ One page. Every example in full: [docs/appendix/AI_LOG_FULL.md](docs/appendix/AI
 ## How I verified the work
 
 - **Tests use numbers worked out by hand,** not copied from the code: $100k price, $200k ARV, $20k repairs → $130,000 invested, $54,000 profit. Break-even buffers are plugged back in and must give exactly $0.
-- **Two real listings recomputed by hand:** P021 → $97,380 profit; P004 → $56,420 profit, 31.0% ROI. Both match. _(DRAFT: redo P004 with a calculator.)_
+- **Two real listings recomputed by hand:** P021 → $97,380 profit. P004: $147,000 price + $2,940 closing + $23,100 repairs (with the 10% buffer) + $8,820 holding = $181,860 invested; $259,000 ARV − $20,720 selling costs − $181,860 = **$56,420 profit, 31.0% ROI**. The live app shows the same numbers.
 - **117 backend tests** on SQLite *and* PostgreSQL, **48 frontend tests**, a smoke test, and screenshots at 320–1280 px.
 
 ## What I did without AI
 
-_(DRAFT: rewrite in your own words.)_ I chose the track, stack and hosting, and set the bar (tests, Docker, local first). By using the app myself, I found the product problems: bookmarks didn't say flip or rental, the sliders were confusing, and deleting happened with no warning. I deployed it and fixed what broke.
+I chose the track, the stack and the hosting, and set the bar: tests, Docker, and everything working locally before deploying. I used the app myself and found the product problems the AI missed: bookmarks didn't say whether they were a flip or a rental, the sliders were confusing, and saved houses could be deleted with no warning. I set up Neon, Render and Vercel, and fixed the deploy issues (the Dockerfile path and CORS).
 
 **I wouldn't trust AI to:** mark its own homework, make product calls alone, run unsupervised on shared data, or handle secrets and deploys without review.
 
